@@ -1,0 +1,175 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: ⚙️  write to custom object with { processEnv: myObject }
+
+======================================================================
+🚀 CLEAN SLATE IMPORT - 2025/26 Premier League
+======================================================================
+Mode: LIVE IMPORT
+Season: 2025/2026
+Convex: https://ideal-chameleon-943.convex.cloud
+Max teams: All (20)
+
+📅 Step 1: Ensure 2025/2026 season exists
+[CONVEX M(admin/cleanSlate:ensure2025Season)] [LOG] '✅ 2025/2026 season already exists'
+   ✅ Season ID: jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1
+
+🏟️  Step 2: Import teams from football-data.org
+   Fetching Premier League teams...
+   Found 20 teams
+
+   📥 Arsenal FC
+      Original: Arsenal FC
+      Crest: https://crests.football-data.org/57.png
+      ✅ Created team (ID: js7dzt3hkmjx6ck02yqrdnnjsh7sfjdy)
+   📥 Aston Villa FC
+      Original: Aston Villa FC
+      Crest: https://crests.football-data.org/58.png
+      ✅ Created team (ID: js7bt5r817q1xdbxe9jzj1t3a57sep1h)
+   📥 Chelsea FC
+      Original: Chelsea FC
+      Crest: https://crests.football-data.org/61.png
+      ✅ Created team (ID: js7bmmxd2q6wy8kxqtrmn27g9s7semr2)
+   📥 Everton FC
+      Original: Everton FC
+      Crest: https://crests.football-data.org/62.png
+      ✅ Created team (ID: js74hdbctpcy3entn2ag8tvyvd7sfyvk)
+   📥 Fulham FC
+      Original: Fulham FC
+      Crest: https://crests.football-data.org/63.png
+      ✅ Created team (ID: js7b7gvrzacfkzv1qbxfd0s8fn7sex8g)
+   📥 Liverpool FC
+      Original: Liverpool FC
+      Crest: https://crests.football-data.org/64.png
+      ✅ Created team (ID: js7bx6qzhqerckcjdbevfpp54d7sfc4p)
+   📥 Manchester City FC
+      Original: Manchester City FC
+      Crest: https://crests.football-data.org/65.png
+      ✅ Created team (ID: js77903zjs527qt8hhvb4q9seh7se9ad)
+   📥 Manchester United FC
+      Original: Manchester United FC
+      Crest: https://crests.football-data.org/66.png
+      ✅ Created team (ID: js75pksqkvwp5sayb671sx0mjn7sf1wf)
+   📥 Newcastle United FC
+      Original: Newcastle United FC
+      Crest: https://crests.football-data.org/67.png
+      ✅ Created team (ID: js74qzdaz03htnvyvarr0qpbb57seekh)
+   📥 Sunderland AFC
+      Original: Sunderland AFC
+      Crest: https://crests.football-data.org/71.png
+      ✅ Created team (ID: js72tqvje7dpd42qe8bg5ymbfs7sfvv3)
+   📥 Tottenham Hotspur FC
+      Original: Tottenham Hotspur FC
+      Crest: https://crests.football-data.org/73.png
+      ✅ Created team (ID: js7a9fmyz4em00d2y3q1x9x1td7sfpk8)
+   📥 Wolverhampton Wanderers FC
+      Original: Wolverhampton Wanderers FC
+      Crest: https://crests.football-data.org/76.png
+      ✅ Created team (ID: js791sw17wvwz2hdmjfjs573s17sev3m)
+   📥 Burnley FC
+      Original: Burnley FC
+      Crest: https://crests.football-data.org/328.png
+      ✅ Created team (ID: js7fmzzw9zpynt5psj4kh7p62x7se2td)
+   📥 Leeds United FC
+      Original: Leeds United FC
+      Crest: https://crests.football-data.org/341.png
+      ✅ Created team (ID: js79tm49xtdevcj9mx4zf4t6817sfc57)
+   📥 Nottingham Forest FC
+      Original: Nottingham Forest FC
+      Crest: https://crests.football-data.org/351.png
+      ✅ Created team (ID: js78hn719zv8d453cvaa7r5kfn7sfwj2)
+   📥 Crystal Palace FC
+      Original: Crystal Palace FC
+      Crest: https://crests.football-data.org/354.png
+      ✅ Created team (ID: js765d2fb73mtcxgay8x0c1pjd7sec2k)
+   📥 Brighton & Hove Albion FC
+      Original: Brighton & Hove Albion FC
+      Crest: https://crests.football-data.org/397.png
+      ✅ Created team (ID: js767z3wqns40668r7s4e3ffeh7seqqx)
+   📥 Brentford FC
+      Original: Brentford FC
+      Crest: https://crests.football-data.org/402.png
+      ✅ Created team (ID: js7bq98e63ccsce7jzkj4cgsqd7seanf)
+   📥 West Ham United FC
+      Original: West Ham United FC
+      Crest: https://crests.football-data.org/563.png
+      ✅ Created team (ID: js7a1tnrx9mnm817zadq2dgh0d7sem0e)
+   📥 AFC Bournemouth
+      Original: AFC Bournemouth
+      Crest: https://crests.football-data.org/bournemouth.png
+      ✅ Created team (ID: js74t91cwpkmc6gsdk1ayh3zy57sfzca)
+
+   ✅ Teams imported: 20
+
+📂 Step 3: Parse FBRef data files
+   ✅ standard.csv: 366 players
+   ✅ shooting.csv: 366 players
+   ✅ passing.csv: 366 players
+   ✅ profiles.per90.json: 72 players
+   ✅ formations.json: 20 teams
+   ✅ team_styles.json: 20 teams
+
+👥 Step 4: Fetch football-data.org squads
+   Fetching 20 squads (rate limited)...
+
+   📥 Arsenal FC...
+      Found 27 players
+   📥 Aston Villa FC...
+      Found 31 players
+   📥 Chelsea FC...
+      Found 37 players
+   📥 Everton FC...
+      Found 25 players
+   📥 Fulham FC...
+      Found 24 players
+   📥 Liverpool FC...
+      Found 32 players
+   📥 Manchester City FC...
+      Found 32 players
+   📥 Manchester United FC...
+      Found 26 players
+   📥 Newcastle United FC...
+      Found 29 players
+   📥 Sunderland AFC...
+⏳ Rate limit: waiting 53s...
+      Found 40 players
+   📥 Tottenham Hotspur FC...
+⏳ Rate limit: waiting 4s...
+      Found 34 players
+   📥 Wolverhampton Wanderers FC...
+      Found 26 players
+   📥 Burnley FC...
+      Found 38 players
+   📥 Leeds United FC...
+      Found 26 players
+   📥 Nottingham Forest FC...
+      Found 28 players
+   📥 Crystal Palace FC...
+      Found 28 players
+   📥 Brighton & Hove Albion FC...
+      Found 29 players
+   📥 Brentford FC...
+      Found 31 players
+   📥 West Ham United FC...
+      Found 26 players
+   📥 AFC Bournemouth...
+⏳ Rate limit: waiting 53s...
+      Found 25 players
+
+   ✅ Squads fetched: 20 teams
+
+⚽ Step 5: Match and import players
+   Filtering to 331 players from 20 teams
+
+   🔍 Brenden Aaronson (Leeds United FC)
+      Exact name match (confidence: 1)
+   🔍 Joshua Acheampong (Chelsea FC)
+      Last name match: "Acheampong" (Joshua Acheampong ↔ Josh Acheampong) (confidence: 0.75)
+   🔍 Tyler Adams (AFC Bournemouth)
+      Exact name match (confidence: 1)
+
+❌ Import failed: Error: [Request ID: 2725608aa482edab] Server Error
+Uncaught Error: Profile for player j9738fesceb9g068697fwddnwh7sfd96 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+    at ConvexHttpClient.mutationInner (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:383:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async ConvexHttpClient.processMutationQueue (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:398:24)

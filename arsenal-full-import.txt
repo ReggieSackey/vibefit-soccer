@@ -1,0 +1,181 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: ⚙️  override existing env vars with { override: true }
+
+======================================================================
+🏴 IMPORTING: Arsenal
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 27 players, Manager: Mikel Arteta
+   ✅ Manager: jx7bc5d2zms12h7bn8sv82v4sx7sgxvh
+   ✅ Team: js7evf8kyhmdkas01hjm4wr1vs7sh3ee
+   🔍 Scraping FBRef...
+   ✅ Found 26 players
+
+   [1/26] Gabriel Magalhães
+      Foot: L, Pos: DF,CB
+      Stats: 1m 1g 1a
+      ✅ Match: Gabriel
+      ✅ Created
+
+   [2/26] David Raya
+      Foot: R, Pos: GK
+      Stats: 1m 0g 0a
+      ✅ Match: David Raya
+      ✅ Created
+
+   [3/26] Viktor Gyökeres
+      Foot: R, Pos: FW,MF
+      Stats: 107m 0g 0a
+      ✅ Match: Viktor Gyökeres
+      ✅ Created
+
+   [4/26] Riccardo Calafiori
+      Foot: L, Pos: DF
+      Stats: 59m 0g 0a
+      ✅ Match: Riccardo Calafiori
+      ✅ Created
+
+   [5/26] Martín Zubimendi
+      Foot: R, Pos: MF,CM,DM
+      Stats: 7m 0g 0a
+      ✅ Match: Martín Zubimendi
+      ✅ Created
+
+   [6/26] Declan Rice
+      Foot: R, Pos: DF,MF,CM,DM,WM
+      Stats: 1m 0g 0a
+      ✅ Match: Declan Rice
+      ✅ Created
+
+   [7/26] Jurriën Timber
+      Foot: R, Pos: DF,CB,FB
+      Stats: 897m 0g 1a
+      ✅ Match: Jurrien Timber
+      ✅ Created
+
+   [8/26] William Saliba
+      Foot: R, Pos: DF,CB
+      Stats: 1m 0g 0a
+      ✅ Match: William Saliba
+      ✅ Created
+
+   [9/26] Bukayo Saka
+      Foot: L, Pos: DF,FW,MF,AM
+      Stats: 8m 0g 0a
+      ✅ Match: Bukayo Saka
+      ✅ Created
+
+   [10/26] Noni Madueke
+      Foot: L, Pos: FW,MF,AM
+      Stats: 464m 4g 1a
+      ✅ Match: Noni Madueke
+      ✅ Created
+
+   [11/26] Martin Ødegaard
+      Foot: L, Pos: FW,MF,AM,CM,WM
+      Stats: 1m 5g 6a
+      ✅ Match: Martin Ødegaard
+      ✅ Created
+
+   [12/26] Eberechi Eze
+      Foot: R, Pos: FW,MF,AM,CM,WM
+      Stats: 0m 0g 0a
+      ✅ Match: Eberechi Eze
+      ✅ Created
+
+   [13/26] Leandro Trossard
+      Foot: R, Pos: FW,MF,AM
+      Stats: 6m 0g 0a
+      ✅ Match: Leandro Trossard
+      ✅ Created
+
+   [14/26] Mikel Merino
+      Foot: L, Pos: MF,AM,CM,DM,WM
+      Stats: 1m 1g 3a
+      ✅ Match: Mikel Merino
+      ✅ Created
+
+   [15/26] Cristhian Mosquera
+      Foot: R, Pos: DF,CB
+      Stats: 212m 0g 0a
+      ✅ Match: Cristhian Mosquera
+      ✅ Created
+
+   [16/26] Gabriel Martinelli
+      Foot: R, Pos: FW,MF
+      Stats: 663m 3g 0a
+      ✅ Match: Martinelli
+      ✅ Created
+
+   [17/26] Ben White
+      Foot: R, Pos: DF,CB,FB
+      Stats: 0m 0g 0a
+      ✅ Match: Ben White
+      ✅ Created
+
+   [18/26] Ethan Nwaneri
+      Foot: R, Pos: MF
+      Stats: 1m 0g 0a
+      ✅ Match: Ethan Nwaneri
+      ✅ Created
+
+   [19/26] Myles Lewis-Skelly
+      Foot: R, Pos: DF
+      Stats: 300m 0g 0a
+      ✅ Match: Myles Lewis-Skelly
+      ✅ Created
+
+   [20/26] Kai Havertz
+      Foot: L, Pos: FW,MF,AM,CM,WM
+      Stats: 750m 2g 0a
+      ✅ Match: Kai Havertz
+      ✅ Created
+
+   [21/26] Max Dowman
+      Foot: R, Pos: MF
+      Stats: 7m 0g 0a
+      ✅ Match: Max Dowman
+      ✅ Created
+
+   [22/26] Andre Annous
+      Foot: R, Pos: FW
+      Stats: 515m 2g 0a
+      ⚠️  No match
+      ✅ Created
+
+   [23/26] Kepa Arrizabalaga
+      Foot: R, Pos: GK
+      Stats: 1m 0g 0a
+      ✅ Match: Kepa Arrizabalaga
+      ✅ Created
+
+   [24/26] Piero Hincapié
+      Foot: L, Pos: DF,CB,FB
+      Stats: 90m 0g 0a
+      ✅ Match: Piero Hincapié
+      ✅ Created
+
+   [25/26] Jakub Kiwior
+      Foot: L, Pos: DF,MF,CB
+      Stats: 1m 0g 0a
+      ⚠️  No match
+      ✅ Created
+
+   [26/26] Christian Nørgaard
+      Foot: R, Pos: MF,CM,DM
+      Stats: 18m 0g 0a
+      ✅ Match: Christian Nørgaard
+      ✅ Created
+
+   📊 Summary: 26/26 players, 24 matched
+   ✅ Tactic: jn74bdq3mzxzrahr9snpm5dap17sgeqb
+
+======================================================================
+✅ COMPLETE
+======================================================================
+
+📊 Result: {
+  teamId: 'js7evf8kyhmdkas01hjm4wr1vs7sh3ee',
+  managerId: 'jx7bc5d2zms12h7bn8sv82v4sx7sgxvh',
+  tacticId: 'jn74bdq3mzxzrahr9snpm5dap17sgeqb',
+  playerId: '67ac5bb8'
+}

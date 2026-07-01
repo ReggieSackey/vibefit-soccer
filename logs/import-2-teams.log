@@ -1,0 +1,93 @@
+{
+  "timestamp": "2025-10-16T05:19:01.631Z",
+  "season": "2025/2026",
+  "results": {
+    "created": 20,
+    "existing": 0,
+    "failed": 0,
+    "teams": [
+      {
+        "name": "Arsenal",
+        "id": "js773ghav3nm19cas2sbhrat397skrhw"
+      },
+      {
+        "name": "Aston Villa",
+        "id": "js79er8nvasnn87ygwyn751pds7skbck"
+      },
+      {
+        "name": "Bournemouth",
+        "id": "js79c7gvw6pamhb2dc3ma40mrh7sj64f"
+      },
+      {
+        "name": "Brentford",
+        "id": "js7byyf2xhm4zesnasc85w3h017sj2jr"
+      },
+      {
+        "name": "Brighton",
+        "id": "js7bhq1n8r0z6s1yd1zygw9epd7sk4mb"
+      },
+      {
+        "name": "Burnley",
+        "id": "js7ajxqj7epe8v0tcsvhhvw3x57sjzgq"
+      },
+      {
+        "name": "Chelsea",
+        "id": "js7cdyakx1vdbt1et1scmf26m17sjn8n"
+      },
+      {
+        "name": "Crystal Palace",
+        "id": "js7dd4pqqk3b9zgyf6m3gm6h8h7sj6vv"
+      },
+      {
+        "name": "Everton",
+        "id": "js72zkjkt3mce5zj83e79bj1157sjb13"
+      },
+      {
+        "name": "Fulham",
+        "id": "js7dpznbv98r1xd0gy45729v197sjg46"
+      },
+      {
+        "name": "Leeds United",
+        "id": "js7c0ywjy3dad6nh0v8nzh6p9d7sjvrq"
+      },
+      {
+        "name": "Liverpool",
+        "id": "js7ffhp72yryssstk40svg94g57skgpx"
+      },
+      {
+        "name": "Manchester City",
+        "id": "js72ybsczqhdyymxj5s0m27nbd7sk428"
+      },
+      {
+        "name": "Manchester Utd",
+        "id": "js750gwyh3tmbjt96ah2536wfh7skbe6"
+      },
+      {
+        "name": "Newcastle Utd",
+        "id": "js7e765crf13f855w1gsc2g1317skvm3"
+      },
+      {
+        "name": "Nott'ham Forest",
+        "id": "js7aecszhnp6td65e900v477xx7sjtc4"
+      },
+      {
+        "name": "Sunderland",
+        "id": "js73hqjv2m5241nc7nfjwrh6sx7sjm9r"
+      },
+      {
+        "name": "Tottenham",
+        "id": "js7bwrbry66qk21rky7v8zqep17sj65v"
+      },
+      {
+        "name": "West Ham",
+        "id": "js72kmsr3kfrrj371d79t439qs7sjrwq"
+      },
+      {
+        "name": "Wolves",
+        "id": "js7c35bh9jjpvvm88mfvjphgjs7sk970"
+      }
+    ]
+  },
+  "duration": 139.42,
+  "status": "success"
+}

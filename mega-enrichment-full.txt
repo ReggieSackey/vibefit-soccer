@@ -1,0 +1,152 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: ⚙️  enable debug logging with { debug: true }
+
+======================================================================
+🚀 MEGA ENRICHMENT - 2025/26 SEASON - FRESH START
+======================================================================
+
+📅 Creating 2025/2026 season...
+   ✅ Season created: jh74q4qp3cpb3t6ttv3r3mdkj57sh2fx
+
+📊 Processing 20 Premier League teams...
+
+[1/20]
+
+======================================================================
+🏴  Arsenal
+======================================================================
+   📡 Fetching football-data.org...
+      Manager: Mikel Arteta
+      Short name: Arsenal
+      ✅ Manager created: jx73eerbvzj41jnakvtgwv4n297sgx5z
+
+❌ Arsenal FAILED: [Request ID: f904b123c49bebdd] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "57", source: "football-data"}, {externalId: "18bb7c10", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/57.png", managerId: "jx73eerbvzj41jnakvtgwv4n297sgx5z", name: "Arsenal", shortName: "Arsenal"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+Error: [Request ID: f904b123c49bebdd] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "57", source: "football-data"}, {externalId: "18bb7c10", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/57.png", managerId: "jx73eerbvzj41jnakvtgwv4n297sgx5z", name: "Arsenal", shortName: "Arsenal"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+    at ConvexHttpClient.mutationInner (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:383:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async ConvexHttpClient.processMutationQueue (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:398:24)
+[2/20]
+
+======================================================================
+🏴  Aston Villa
+======================================================================
+   📡 Fetching football-data.org...
+      Manager: Unai Emery
+      Short name: Aston Villa
+      ✅ Manager created: jx792yc2c9nvfwymdnbgn4f2gs7sgtg6
+
+❌ Aston Villa FAILED: [Request ID: 96b8c970bcce62af] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "58", source: "football-data"}, {externalId: "8602292d", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/58.png", managerId: "jx792yc2c9nvfwymdnbgn4f2gs7sgtg6", name: "Aston Villa", shortName: "Aston Villa"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+Error: [Request ID: 96b8c970bcce62af] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "58", source: "football-data"}, {externalId: "8602292d", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/58.png", managerId: "jx792yc2c9nvfwymdnbgn4f2gs7sgtg6", name: "Aston Villa", shortName: "Aston Villa"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+    at ConvexHttpClient.mutationInner (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:383:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async ConvexHttpClient.processMutationQueue (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:398:24)
+[3/20]
+
+======================================================================
+🏴  Bournemouth
+======================================================================
+   📡 Fetching football-data.org...
+      Manager: Iraola
+      Short name: Bournemouth
+      ✅ Manager created: jx75q0xz2rw0ez5kv1sc8ap5yn7shqst
+
+❌ Bournemouth FAILED: [Request ID: cc03f18562178d7d] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "1044", source: "football-data"}, {externalId: "4ba7cbea", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/bournemouth.png", managerId: "jx75q0xz2rw0ez5kv1sc8ap5yn7shqst", name: "Bournemouth", shortName: "Bournemouth"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+Error: [Request ID: cc03f18562178d7d] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "1044", source: "football-data"}, {externalId: "4ba7cbea", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/bournemouth.png", managerId: "jx75q0xz2rw0ez5kv1sc8ap5yn7shqst", name: "Bournemouth", shortName: "Bournemouth"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+    at ConvexHttpClient.mutationInner (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:383:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async ConvexHttpClient.processMutationQueue (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:398:24)
+[4/20]
+
+======================================================================
+🏴  Brentford
+======================================================================
+   📡 Fetching football-data.org...
+      Manager: Keith Andrews
+      Short name: Brentford
+      ✅ Manager created: jx76zmz2d9r7fbh664kea17qt97sg7q2
+
+❌ Brentford FAILED: [Request ID: 10b298e1403b696b] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "402", source: "football-data"}, {externalId: "cd051869", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/402.png", managerId: "jx76zmz2d9r7fbh664kea17qt97sg7q2", name: "Brentford", shortName: "Brentford"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+Error: [Request ID: 10b298e1403b696b] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "402", source: "football-data"}, {externalId: "cd051869", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/402.png", managerId: "jx76zmz2d9r7fbh664kea17qt97sg7q2", name: "Brentford", shortName: "Brentford"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+    at ConvexHttpClient.mutationInner (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:383:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async ConvexHttpClient.processMutationQueue (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:398:24)
+[5/20]
+
+======================================================================
+🏴  Brighton and Hove Albion
+======================================================================
+   📡 Fetching football-data.org...
+      Manager: Fabian Hürzeler
+      Short name: Brighton Hove
+      ✅ Manager created: jx7cwy824e19xdgddy547mdgwd7shewx
+
+❌ Brighton and Hove Albion FAILED: [Request ID: 0895d0c05cdecf97] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "397", source: "football-data"}, {externalId: "d07537b9", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/397.png", managerId: "jx7cwy824e19xdgddy547mdgwd7shewx", name: "Brighton and Hove Albion", shortName: "Brighton Hove"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+Error: [Request ID: 0895d0c05cdecf97] Server Error
+ArgumentValidationError: Object contains extra field `external` that is not in the validator.
+
+Object: {country: "England", external: [{externalId: "397", source: "football-data"}, {externalId: "d07537b9", source: "fbref"}], league: "Premier League", logoUrl: "https://crests.football-data.org/397.png", managerId: "jx7cwy824e19xdgddy547mdgwd7shewx", name: "Brighton and Hove Albion", shortName: "Brighton Hove"}
+Validator: v.object({country: v.string(), league: v.string(), logoUrl: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), shortName: v.optional(v.string()), tacticId: v.optional(v.id("tactics"))})
+
+
+    at ConvexHttpClient.mutationInner (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:383:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async ConvexHttpClient.processMutationQueue (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:398:24)
+[6/20]
+
+======================================================================
+🏴  Burnley
+======================================================================
+   📡 Fetching football-data.org...

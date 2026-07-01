@@ -1,0 +1,53 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: 🗂️ backup and recover secrets: https://dotenvx.com/ops
+
+======================================================================
+🚀 MEGA ENRICHMENT - 2025/26 SEASON
+======================================================================
+
+[1/23] Processing Sunderland...
+
+======================================================================
+🏴  ENRICHING: Sunderland
+======================================================================
+   📡 Fetching football-data.org...
+      Manager: Regis Le Bris
+      Short name: Sunderland
+   ✅ Creating new team...
+      🔍 Scraping formation frequency...
+         Primary: 4-3-3 (0 times)
+      📥 Scraping match logs for tactical sliders...
+         ⚠️  defense: Internal Server Error
+         ✅ Defense: 0 stats
+         ⚠️  shooting: Internal Server Error
+         ✅ Shooting: 0 stats
+         ⚠️  passing: Internal Server Error
+         ✅ Passing: 0 stats
+         ⚠️  passing_types: Internal Server Error
+         ✅ Passing Types: 0 stats
+         ⚠️  gca: Internal Server Error
+         ✅ GCA: 0 stats
+         ⚠️  possession: Internal Server Error
+         ✅ Possession: 0 stats
+      📊 Core sliders: Press=0.00, Direct=0.50, Width=0.00
+   ⚽ Creating/updating tactic...
+      Formation: 4-3-3
+      In/Out: 4-3-3 / 4-3-3
+      Tactic ID: jn77fygbyw78ddqeebp51d95357sg5j9
+   👥 Enriching players...
+      40 players from football-data
+   🔍 Scraping FBRef team page...
+      0 players from FBRef
+   ✅ Enriched 0/0 players
+✅ Sunderland COMPLETE
+
+
+[2/23] Processing Leeds United...
+
+======================================================================
+🏴  ENRICHING: Leeds United
+======================================================================
+   📡 Fetching football-data.org...
+      Manager: Daniel Farke
+      Short name: Leeds United
+   ✅ Creating new team...
+      🔍 Scraping formation frequency...

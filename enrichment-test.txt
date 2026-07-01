@@ -1,0 +1,85 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
+
+======================================================================
+🧪 TEST 1: CREATE BURNLEY (New Team)
+======================================================================
+
+📡 Fetching football-data.org...
+   Coach: Scott Parker
+   Short name: Burnley
+   Crest: https://crests.football-data.org/328.png
+
+👔 Creating manager...
+   ✅ Manager ID: jx70wk7asfneqbamt62qmg1fgn7sgxea
+
+🏴 Creating team...
+   ✅ Team ID: js7bp5pwdb99phgxshc9ddt1r57sg9dw
+
+🔍 Scraping FBref team page...
+   Found test player: Martin Dúbravka (3a949a25)
+
+👤 Scraping player page...
+   DOB: 1989-01-15
+   Height/Weight: 190cm, 83kg
+   Foot: R
+   Positions: GK
+   Image: ✅
+
+💾 Creating player...
+   ✅ Player ID: j97cnwx0q4bcj4mnd7v96s83ex7sgd14
+
+📊 Creating profile...
+   ✅ Profile ID: jd7388wv5r8k5bb24vmpxmzj617shb4q
+
+🎯 Creating tactic...
+   ✅ Tactic ID: jn77vf0ecabkgt9d1r4zpjjt2h7sh8j2
+
+======================================================================
+✅ BURNLEY CREATE TEST COMPLETE
+======================================================================
+
+======================================================================
+🧪 TEST 2: UPDATE ARSENAL (Existing Team)
+======================================================================
+
+🔍 Finding Arsenal...
+   ✅ Found team: js7evf8kyhmdkas01hjm4wr1vs7sh3ee
+   Test player: Gabriel Magalhães
+   FBref ID: 67ac5bb8
+
+📥 Scraping player page...
+   DOB: 1997-12-19
+   Height/Weight: 190cm, 78kg
+   Image: ✅
+
+💾 Updating player...
+   ✅ Player updated
+
+📊 Updating profile...
+   ✅ Profile updated
+
+🎯 Scraping Arsenal match logs...
+   Defense stats: tackles=145, interceptions=54
+   Calculated press slider: 0.36
+
+🎯 Updating Arsenal tactic...
+   ✅ Tactic updated with detailed sliders
+
+======================================================================
+✅ ARSENAL UPDATE TEST COMPLETE
+======================================================================
+
+======================================================================
+✅ ALL TESTS PASSED
+======================================================================
+
+Burnley created:
+{
+  teamId: 'js7bp5pwdb99phgxshc9ddt1r57sg9dw',
+  managerId: 'jx70wk7asfneqbamt62qmg1fgn7sgxea',
+  playerId: 'j97cnwx0q4bcj4mnd7v96s83ex7sgd14',
+  profileId: 'jd7388wv5r8k5bb24vmpxmzj617shb4q',
+  tacticId: 'jn77vf0ecabkgt9d1r4zpjjt2h7sh8j2'
+}
+
+Ready for mega enrichment!

@@ -1,0 +1,37 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: 📡 add observability to secrets: https://dotenvx.com/ops
+
+======================================================================
+🚀 VIBEFIT SOCCER - 2025/26 IMPORT
+======================================================================
+Mode: LIVE IMPORT
+======================================================================
+
+======================================================================
+🏴 IMPORTING: Arsenal
+======================================================================
+   ✅ Mapped to: Arsenal
+   📌 FBRef ID: 18bb7c10
+   📌 Football-Data ID: 57
+   📡 Fetching team 57 from football-data.org...
+   ✅ Got team data: 27 players in squad
+   👔 Manager: Mikel Arteta
+   💾 Creating manager: Mikel Arteta...
+   ✅ Manager created: jx7d9zs4mgbmnr5r72grd23zc97sga0e
+   💾 Creating team: Arsenal...
+   ✅ Team created: js7ce9jfae3cbtfx2b688pxex17shqjm
+   🔍 Scraping FBRef for player list...
+   ✅ Found 0 players on FBRef
+   👥 Processing 0 players...
+
+   📊 Import Summary:
+      Players processed: 0/0
+      Match rate: NaN%
+   🎯 Generating default tactic...
+
+❌ FATAL ERROR: [Request ID: 343629fd08cf3e7b] Server Error
+ArgumentValidationError: Object is missing the required field `roles`. Consider wrapping the field validator in `v.optional(...)` if this is expected.
+
+Object: {formation: "4-3-3", managerId: "jx7d9zs4mgbmnr5r72grd23zc97sga0e", name: "Arsenal Base", seasonId: "jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1", teamId: "js7ce9jfae3cbtfx2b688pxex17shqjm"}
+Validator: v.object({formation: v.string(), inPossessionShape: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), notes: v.optional(v.string()), outOfPossessionShape: v.optional(v.string()), roles: v.array(v.object({defaultX: v.float64(), defaultY: v.float64(), expectedVibe: v.optional(v.array(v.float64())), id: v.string(), keyAttributes: v.array(v.string()), label: v.string(), position: v.string()})), sliders: v.object({directness: v.float64(), press: v.float64(), restDefenseRisk: v.float64(), width: v.float64()})})
+
+

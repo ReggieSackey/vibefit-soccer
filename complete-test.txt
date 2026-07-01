@@ -1,0 +1,50 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: 📡 add observability to secrets: https://dotenvx.com/ops
+
+======================================================================
+🧪 TEST 1: CREATE BURNLEY (New Team) - COMPLETE FLOW
+======================================================================
+
+📡 Step 1: Fetch football-data.org...
+   ✅ Coach: Scott Parker
+   ✅ Short name: Burnley
+   ✅ Crest: https://crests.football-data.org/328.png
+
+👔 Step 2: Create manager...
+   ✅ Manager ID: jx74hy71bh3q87bf654kqkhr997sh58a
+
+🏴 Step 3: Create team...
+   ✅ Team ID: js71y0x51z75whc8nf2j4q0hjd7sgb2j
+
+🔍 Step 4: Scrape FBref team page for player...
+   ✅ Found: Martin Dúbravka (3a949a25)
+
+👤 Step 5: Scrape player page for COMPLETE stats...
+   ✅ DOB: 1989-01-15
+   ✅ Height/Weight: 190cm, 83kg
+   ✅ Foot: R
+   ✅ Positions: GK
+   ✅ Image: Yes
+   ✅ Stats: undefinedmin, undefinedg, undefineda
+
+💾 Step 6: Create player...
+   ✅ Player ID: j97bxagb3j499xbf88bb3fkdcn7sgvs2
+
+📊 Step 7: Create profile with real stats...
+
+❌ TEST FAILED: [Request ID: 7dc912451c80e1a0] Server Error
+ArgumentValidationError: Object is missing the required field `appearances`. Consider wrapping the field validator in `v.optional(...)` if this is expected.
+Path: .metrics.totals
+Object: {additional: {}}
+Validator: v.object({additional: v.optional(v.any()), appearances: v.float64(), assists: v.float64(), goals: v.float64(), minutes: v.float64()})
+
+
+Error: [Request ID: 7dc912451c80e1a0] Server Error
+ArgumentValidationError: Object is missing the required field `appearances`. Consider wrapping the field validator in `v.optional(...)` if this is expected.
+Path: .metrics.totals
+Object: {additional: {}}
+Validator: v.object({additional: v.optional(v.any()), appearances: v.float64(), assists: v.float64(), goals: v.float64(), minutes: v.float64()})
+
+
+    at ConvexHttpClient.mutationInner (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:383:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async ConvexHttpClient.processMutationQueue (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:398:24)

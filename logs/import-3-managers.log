@@ -1,0 +1,113 @@
+{
+  "timestamp": "2025-10-16T05:22:05.257Z",
+  "results": {
+    "created": 20,
+    "existing": 0,
+    "assigned": 20,
+    "failed": 0,
+    "managers": [
+      {
+        "name": "Mikel Arteta",
+        "team": "Arsenal",
+        "id": "jx76j1ntxfgnzxpwk0nm97vgk97sk8sf"
+      },
+      {
+        "name": "Unai Emery",
+        "team": "Aston Villa",
+        "id": "jx79e9f6y286cq1ttyc2vwjx597sj060"
+      },
+      {
+        "name": "Iraola",
+        "team": "Bournemouth",
+        "id": "jx7ecvqgh7ctzzpc5saa9daybs7sk0v2"
+      },
+      {
+        "name": "Keith Andrews",
+        "team": "Brentford",
+        "id": "jx72bjntebfnsbvwbr1e7n8vxd7sjv2z"
+      },
+      {
+        "name": "Fabian Hürzeler",
+        "team": "Brighton",
+        "id": "jx77q0s0fabhew6k2zrbknxg5n7skjj6"
+      },
+      {
+        "name": "Scott Parker",
+        "team": "Burnley",
+        "id": "jx7d4y0j2kngzg35vt39grafa97sjph2"
+      },
+      {
+        "name": "Enzo Maresca",
+        "team": "Chelsea",
+        "id": "jx7786924h8awes9rhacy1mgmh7sj8zk"
+      },
+      {
+        "name": "Oliver Glasner",
+        "team": "Crystal Palace",
+        "id": "jx70ztakfkng8r2x87pa8tnyph7skv8z"
+      },
+      {
+        "name": "David Moyes",
+        "team": "Everton",
+        "id": "jx706c43yttn2tahyabs3138b17sk5z8"
+      },
+      {
+        "name": "Marco Silva",
+        "team": "Fulham",
+        "id": "jx75vdbr523q5hj2p9vexet5997skr25"
+      },
+      {
+        "name": "Daniel Farke",
+        "team": "Leeds United",
+        "id": "jx7fhrwmdksffkay8b343arfjs7sjnfy"
+      },
+      {
+        "name": "Arne Slot",
+        "team": "Liverpool",
+        "id": "jx766ek0r1g31gv6gs8t3w53357sjsrh"
+      },
+      {
+        "name": "Pep Guardiola",
+        "team": "Manchester City",
+        "id": "jx72vz0m3t61wj73e5gz645ks17sjk9f"
+      },
+      {
+        "name": "Ruben Amorim",
+        "team": "Manchester Utd",
+        "id": "jx72avbc2zg1jr6a9czvr0y6w97skxkw"
+      },
+      {
+        "name": "Eddie Howe",
+        "team": "Newcastle Utd",
+        "id": "jx7cemxat1jkrffr0fzsv670r17sj3gd"
+      },
+      {
+        "name": "Ange Postecoglou",
+        "team": "Nott'ham Forest",
+        "id": "jx71nbqm2s9rdgd91q70byfkvd7sk2ee"
+      },
+      {
+        "name": "Regis Le Bris",
+        "team": "Sunderland",
+        "id": "jx78n2xyxbk0xxr9zr9dbyj08s7skrw7"
+      },
+      {
+        "name": "Thomas Frank",
+        "team": "Tottenham",
+        "id": "jx789cbhbcmxgpjhfwb6m7j9c17sjg78"
+      },
+      {
+        "name": "Nuno Espírito Santo",
+        "team": "West Ham",
+        "id": "jx7f4km4t6c93jrxm2v5xx58ps7sjycc"
+      },
+      {
+        "name": "Vítor Pereira",
+        "team": "Wolves",
+        "id": "jx7cjn0bwmz8c3x9skr9jhja697sjvcd"
+      }
+    ]
+  },
+  "duration": 142.818,
+  "status": "success"
+}

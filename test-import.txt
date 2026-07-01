@@ -1,0 +1,26 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
+
+======================================================================
+🏴 IMPORTING: Arsenal
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 27 players, Manager: Mikel Arteta
+   ✅ Manager: jx7d9zs4mgbmnr5r72grd23zc97sga0e
+   ✅ Team: js7ce9jfae3cbtfx2b688pxex17shqjm
+   🔍 Scraping FBRef...
+   ✅ Found 26 players
+
+   👤 TEST PLAYER: Gabriel Magalhães
+      Foot: L, Pos: DF,CB
+      Stats: 1m 1g 1a
+      Match: Gabriel
+      ✅ Player: j97a3ez0vjayh0pzw1fjsj0k1d7sg3qe
+      ✅ Profile created
+
+❌ ERROR: [Request ID: 88ffada1969dfb21] Server Error
+ArgumentValidationError: Object contains extra field `seasonId` that is not in the validator.
+
+Object: {formation: "4-3-3", managerId: "jx7d9zs4mgbmnr5r72grd23zc97sga0e", name: "Arsenal Base", roles: [{defaultX: 0.2, defaultY: 0.35, id: "lcb", keyAttributes: [], label: "LCB", position: "CB"}, {defaultX: 0.2, defaultY: 0.65, id: "rcb", keyAttributes: [], label: "RCB", position: "CB"}, {defaultX: 0.3, defaultY: 0.1, id: "lb", keyAttributes: [], label: "LB", position: "LB"}, {defaultX: 0.3, defaultY: 0.9, id: "rb", keyAttributes: [], label: "RB", position: "RB"}, {defaultX: 0.4, defaultY: 0.5, id: "cdm", keyAttributes: [], label: "CDM", position: "DM"}, {defaultX: 0.5, defaultY: 0.35, id: "lcm", keyAttributes: [], label: "LCM", position: "CM"}, {defaultX: 0.5, defaultY: 0.65, id: "rcm", keyAttributes: [], label: "RCM", position: "CM"}, {defaultX: 0.7, defaultY: 0.1, id: "lw", keyAttributes: [], label: "LW", position: "LW"}, {defaultX: 0.7, defaultY: 0.9, id: "rw", keyAttributes: [], label: "RW", position: "RW"}, {defaultX: 0.8, defaultY: 0.5, id: "st", keyAttributes: [], label: "ST", position: "ST"}], seasonId: "jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1", sliders: {directness: 0.5, press: 0.5, restDefenseRisk: 0.5, width: 0.5}, teamId: "js7ce9jfae3cbtfx2b688pxex17shqjm"}
+Validator: v.object({formation: v.string(), inPossessionShape: v.optional(v.string()), managerId: v.optional(v.string()), name: v.string(), notes: v.optional(v.string()), outOfPossessionShape: v.optional(v.string()), roles: v.array(v.object({defaultX: v.float64(), defaultY: v.float64(), expectedVibe: v.optional(v.array(v.float64())), id: v.string(), keyAttributes: v.array(v.string()), label: v.string(), position: v.string()})), sliders: v.object({directness: v.float64(), press: v.float64(), restDefenseRisk: v.float64(), width: v.float64()})})
+
+

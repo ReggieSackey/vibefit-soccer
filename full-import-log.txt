@@ -1,0 +1,602 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: ⚙️  override existing env vars with { override: true }
+
+======================================================================
+🚀 VIBEFIT SOCCER - FULL 2025/26 PREMIER LEAGUE IMPORT
+======================================================================
+Season: 2025/2026 Premier League
+Teams: 20
+======================================================================
+
+[1/20] Starting Arsenal...
+
+======================================================================
+🏴 IMPORTING: Arsenal
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 27 players, Manager: Mikel Arteta
+   ✅ Manager: Mikel Arteta
+   ✅ Team: Arsenal
+   🔍 Scraping FBRef...
+   ✅ Found 26 players
+   ❌ [1] Gabriel Magalhães: [Request ID: e61eee9d439dc0aa] Server Error
+Uncaught Error: Profile for player j97chbnfnf0djm9zh8t8g4vzh97sg8hm in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [2] David Raya: [Request ID: 4c4d8ad8baadbf20] Server Error
+Uncaught Error: Profile for player j979kmejz6e455wmn24vtz0ksn7sgkv4 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [3] Viktor Gyökeres: [Request ID: 1510e44f62bbc664] Server Error
+Uncaught Error: Profile for player j972t30kzz8wr91jw7jeyy5ffx7sgqtj in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [4] Riccardo Calafiori: [Request ID: 1ef5d58b52d13b17] Server Error
+Uncaught Error: Profile for player j97b9g5ywkx3yhjmref2yztych7sh0f0 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [5] Martín Zubimendi: [Request ID: d3c46f5855fd5649] Server Error
+Uncaught Error: Profile for player j978ea1bf77az2e0rjnvwz44117sg58b in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [6] Declan Rice: [Request ID: d516f24b5e9e3b33] Server Error
+Uncaught Error: Profile for player j979hase2wmhhkn32rqvcyf15h7sh0hs in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [7] Jurriën Timber: [Request ID: 018ba3edf218612d] Server Error
+Uncaught Error: Profile for player j97267qva0de0y3bye05x9vnwd7sg05v in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [8] William Saliba: [Request ID: ddd972971c57e314] Server Error
+Uncaught Error: Profile for player j974fqsg9w96qvmmf7cyakrs3x7sga8y in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [9] Bukayo Saka: [Request ID: dd35abd49e18da17] Server Error
+Uncaught Error: Profile for player j975r6fggqspst2t1dke27e8td7sgq4m in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [10] Noni Madueke: [Request ID: 2689e91561ebcb83] Server Error
+Uncaught Error: Profile for player j97ebxr6ckeenb8fsy1ha4ezps7sh77y in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [11] Martin Ødegaard: [Request ID: 658a90a60a411948] Server Error
+Uncaught Error: Profile for player j97c15knqskhw2ba3jrdwx6scd7sh8k5 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [12] Eberechi Eze: [Request ID: 21ed6e692aac27bd] Server Error
+Uncaught Error: Profile for player j975ebczpfntqmnnfzjff9nsfh7shvr6 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [13] Leandro Trossard: [Request ID: b4bcf67384d2de32] Server Error
+Uncaught Error: Profile for player j978rct1q0pn1m4mszarpvtt4d7sgyxm in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [14] Mikel Merino: [Request ID: ccb52756f02e9f5a] Server Error
+Uncaught Error: Profile for player j9779x20zz0wsaqdrw6rbmj6a57sgn26 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [15] Cristhian Mosquera: [Request ID: 3455b6ccdadab6c8] Server Error
+Uncaught Error: Profile for player j97ak5dqzemfm81c5yc884vbph7sg8qx in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [16] Gabriel Martinelli: [Request ID: 33de8bc58fb7de21] Server Error
+Uncaught Error: Profile for player j973nk777vtxdww0t834ga1nws7sh4v8 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [17] Ben White: [Request ID: 405773ac7fb4f356] Server Error
+Uncaught Error: Profile for player j972yf1bb3hgjy1yx8qjfeg16s7sh24y in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [18] Ethan Nwaneri: [Request ID: c793c9a058ab606d] Server Error
+Uncaught Error: Profile for player j9765zx5z2zjy2dcp0081ym8t97shv5e in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [19] Myles Lewis-Skelly: [Request ID: b02a293855c720e5] Server Error
+Uncaught Error: Profile for player j977ex9ynvja260nttv27md1bd7shkcv in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [20] Kai Havertz: [Request ID: b297e2672c970828] Server Error
+Uncaught Error: Profile for player j9791qyc1mvhvhqyfm6d5ss7c97shwkm in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [21] Max Dowman: [Request ID: 304ba7ac1ebe9737] Server Error
+Uncaught Error: Profile for player j97fmm31j763240abc6fmbkh8h7sgqp6 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [22] Andre Annous: [Request ID: 626caf1df3b921a7] Server Error
+Uncaught Error: Profile for player j97689vre8647p4w025xb5sxdn7sh871 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [23] Kepa Arrizabalaga: [Request ID: e81b4a96b5d6e3c0] Server Error
+Uncaught Error: Profile for player j9748ckas9r4dr8b76ztmvgf4s7sgp14 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [24] Piero Hincapié: [Request ID: 37e9aa686d9fd54e] Server Error
+Uncaught Error: Profile for player j973j7k4tbbgqnzdaz9ybv1xxd7sg7cg in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [25] Jakub Kiwior: [Request ID: 55abe2f29bb28f34] Server Error
+Uncaught Error: Profile for player j970gbdx6sfac57f8s544n701n7sg2d5 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [26] Christian Nørgaard: [Request ID: dd4b66377707451f] Server Error
+Uncaught Error: Profile for player j97013108rbv1seet0rv22q2s97sh6rk in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   📊 Players: 0/26, Matched: 24
+   ✅ Tactic created
+✅ Arsenal COMPLETE
+
+
+[2/20] Starting Aston Villa...
+
+======================================================================
+🏴 IMPORTING: Aston Villa
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 31 players, Manager: Unai Emery
+   ✅ Manager: Unai Emery
+   ✅ Team: Aston Villa
+   🔍 Scraping FBRef...
+   ✅ Found 29 players
+   📊 Players: 29/29, Matched: 24
+   ✅ Tactic created
+✅ Aston Villa COMPLETE
+
+
+[3/20] Starting Bournemouth...
+
+======================================================================
+🏴 IMPORTING: Bournemouth
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 25 players, Manager: Iraola
+   ✅ Manager: Iraola
+   ✅ Team: Bournemouth
+   🔍 Scraping FBRef...
+   ✅ Found 28 players
+   ❌ [19] Eli Junior Kroupi: Failed to fetch player page: Not Found
+   📊 Players: 27/28, Matched: 22
+   ✅ Tactic created
+✅ Bournemouth COMPLETE
+
+
+[4/20] Starting Brentford...
+
+======================================================================
+🏴 IMPORTING: Brentford
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 31 players, Manager: Keith Andrews
+   ✅ Manager: Keith Andrews
+   ✅ Team: Brentford
+   🔍 Scraping FBRef...
+   ✅ Found 25 players
+   ❌ [9] Mikkel Damsgaard: Failed to fetch player page: Service Unavailable
+   📊 Players: 24/25, Matched: 21
+   ✅ Tactic created
+✅ Brentford COMPLETE
+
+
+[5/20] Starting Brighton...
+
+======================================================================
+🏴 IMPORTING: Brighton
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 29 players, Manager: Fabian Hürzeler
+   ✅ Manager: Fabian Hürzeler
+   ✅ Team: Brighton
+   🔍 Scraping FBRef...
+   ✅ Found 24 players
+   📊 Players: 24/24, Matched: 21
+   ✅ Tactic created
+✅ Brighton COMPLETE
+
+
+[6/20] Starting Chelsea...
+
+======================================================================
+🏴 IMPORTING: Chelsea
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 37 players, Manager: Enzo Maresca
+   ✅ Manager: Enzo Maresca
+   ✅ Team: Chelsea
+   🔍 Scraping FBRef...
+   ✅ Found 28 players
+   📊 Players: 28/28, Matched: 24
+   ✅ Tactic created
+✅ Chelsea COMPLETE
+
+
+[7/20] Starting Crystal Palace...
+
+======================================================================
+🏴 IMPORTING: Crystal Palace
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 28 players, Manager: Oliver Glasner
+   ✅ Manager: Oliver Glasner
+   ✅ Team: Crystal Palace
+   🔍 Scraping FBRef...
+   ✅ Found 27 players
+   ❌ [15] Eberechi Eze: [Request ID: 829b4dcb0389dd2f] Server Error
+Uncaught Error: Profile for player j975ebczpfntqmnnfzjff9nsfh7shvr6 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   📊 Players: 26/27, Matched: 22
+   ✅ Tactic created
+✅ Crystal Palace COMPLETE
+
+
+[8/20] Starting Everton...
+
+======================================================================
+🏴 IMPORTING: Everton
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 25 players, Manager: David Moyes
+   ✅ Manager: David Moyes
+   ✅ Team: Everton
+   🔍 Scraping FBRef...
+   ✅ Found 27 players
+   📊 Players: 27/27, Matched: 21
+   ✅ Tactic created
+✅ Everton COMPLETE
+
+
+[9/20] Starting Fulham...
+
+======================================================================
+🏴 IMPORTING: Fulham
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 24 players, Manager: Marco Silva
+   ✅ Manager: Marco Silva
+   ✅ Team: Fulham
+   🔍 Scraping FBRef...
+   ✅ Found 25 players
+   📊 Players: 25/25, Matched: 24
+   ✅ Tactic created
+✅ Fulham COMPLETE
+
+
+[10/20] Starting Ipswich Town...
+
+======================================================================
+🏴 IMPORTING: Ipswich Town
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 28 players, Manager: Kieran McKenna
+   ✅ Manager: Kieran McKenna
+   ✅ Team: Ipswich Town
+   🔍 Scraping FBRef...
+   ✅ Found 30 players
+   📊 Players: 30/30, Matched: 1
+   ✅ Tactic created
+✅ Ipswich Town COMPLETE
+
+
+[11/20] Starting Leicester City...
+
+======================================================================
+🏴 IMPORTING: Leicester City
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 29 players, Manager: Martí Cifuentes
+   ✅ Manager: Martí Cifuentes
+   ✅ Team: Leicester City
+   🔍 Scraping FBRef...
+   ✅ Found 30 players
+   ❌ [1] Jakub Stolarczyk: [Request ID: c9097092df35182f] Server Error
+Uncaught Error: Profile for player j97324skjdeqh4anmtr5fygmc17sh9wx in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [2] Jannik Vestergaard: [Request ID: c0e3b52f6d1d8acf] Server Error
+Uncaught Error: Profile for player j97fej6pea038jztfxxmv4qmq17shk5q in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [3] Abdul Fatawu Issahaku: [Request ID: 04d90b0a4290e816] Server Error
+Uncaught Error: Profile for player j9753w1m98r1px8rknk14bzrp57sgjsh in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [4] Luke Thomas: [Request ID: 679e380679518c32] Server Error
+Uncaught Error: Profile for player j97b2zpb64hs8dn13xg8ddegph7shfgq in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [5] Jordan Ayew: [Request ID: 04a9de2074c94c17] Server Error
+Uncaught Error: Profile for player j978xwqm9znf7x6bmqxg3z2nsh7shs6m in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [6] Boubakary Soumaré: [Request ID: 30f2c9cc18e379d1] Server Error
+Uncaught Error: Profile for player j97fygdake31xd6aj40nhtajq97sgkf8 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [7] Stephy Mavididi: [Request ID: 3f31f9af935f1c07] Server Error
+Uncaught Error: Profile for player j971apzqe1edn84r84p2hnk1h97sgrj1 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [8] Harry Winks: [Request ID: 535014c9fad32cd8] Server Error
+Uncaught Error: Profile for player j979pn5pmd7tbmrw2bfepbqm6s7sg980 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [9] Caleb Okoli: [Request ID: 8258d2b51b081f0f] Server Error
+Uncaught Error: Profile for player j979ptvgahmd2k0zsbc1gzs48d7shnc7 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [10] Wout Faes: [Request ID: 71fb3d37099b025a] Server Error
+Uncaught Error: Profile for player j977378k4zdts3dc7a3dqveq8d7sgwc8 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [11] Hamza Choudhury: [Request ID: a289b381299a13e2] Server Error
+Uncaught Error: Profile for player j970x0atx2va8gbe6qfkva8yw17sh6av in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [12] Oliver Skipp: [Request ID: 3ab10b4ebb670dd0] Server Error
+Uncaught Error: Profile for player j97avcqqyq14zngah0wdwsx8rd7sgwzm in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [13] Jordan James: [Request ID: dababb037708ddb8] Server Error
+Uncaught Error: Profile for player j978sepp3fp6saz2v60y874rk17sgv8g in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [14] Jeremy Monga: [Request ID: 81b5fde1fbc20494] Server Error
+Uncaught Error: Profile for player j97ap6n9c9qt3wcfqwv1gz3hzd7sg769 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [15] Ricardo Pereira: [Request ID: 8197bb59f947e5bd] Server Error
+Uncaught Error: Profile for player j97cnr836ce3ehvg98x6zvzyp97sgh6m in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [16] Patson Daka: [Request ID: d3471f34ec52ab14] Server Error
+Uncaught Error: Profile for player j972ytd3bk6exzac6b032znj7h7shw4n in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [17] James Justin: [Request ID: 1f905a6f5cb17ce1] Server Error
+Uncaught Error: Profile for player j979jv7bw2nax0aqb70shwgm8x7shhpf in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [18] Bobby De Cordova-Reid: [Request ID: ddcac49c85120fb5] Server Error
+Uncaught Error: Profile for player j977nt7xxx1j70cr1scdf5hamh7sgda4 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [19] Bilal El Khannouss: [Request ID: 95e76c7a79189b57] Server Error
+Uncaught Error: Profile for player j97b7pxk8w1b7ts2t2tnw6p5fx7sgmqn in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [20] Louis Page: [Request ID: e51e6f71d259f147] Server Error
+Uncaught Error: Profile for player j97dm5t4hvvjvbsv3mxg9nyzss7sgy5h in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [21] Aaron Ramsey: [Request ID: f20ccf2b81300acd] Server Error
+Uncaught Error: Profile for player j970vv53dtzsr39ev2wxrx1nmd7sg84c in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [22] Julián Carranza: [Request ID: 0c8cea800fb1978a] Server Error
+Uncaught Error: Profile for player j971kqr8w9hvpe601mz6g7yv1x7sgywe in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [23] Victor Bernth Kristiansen: [Request ID: 89e178b206a6cfe3] Server Error
+Uncaught Error: Profile for player j9707xhpg0zyes4tcr5k5y34197sh8rr in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [24] Silko Thomas: [Request ID: 3950301970bb5290] Server Error
+Uncaught Error: Profile for player j97ee7etv9tyeazfhv2bp9b9wd7sgwvv in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [25] Kasey McAteer: [Request ID: b6334abae2332d0d] Server Error
+Uncaught Error: Profile for player j97bkyks1at5cj5sfwsf03ba097sg8jp in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [26] Olabade Aluko: [Request ID: f53fcdac1c84ee85] Server Error
+Uncaught Error: Profile for player j976qyxs0prj6v14ng90ap79ws7sgedz in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [27] Will Alves: [Request ID: 989e5fad2eef3974] Server Error
+Uncaught Error: Profile for player j973qn9vedxz2nvty6vhsqry8x7shjmc in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [28] Asmir Begović: [Request ID: 692bee4aa561d849] Server Error
+Uncaught Error: Profile for player j974wtjy6x9ckcz1vachm4xavx7shv2e in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [29] Wanya Marcal-Madivadua: [Request ID: 51b49bcb8b1043cb] Server Error
+Uncaught Error: Profile for player j97c13803gf30d9gzxbb3ama997sgsv1 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [30] Benjamin Nelson: [Request ID: cd105cadf4b55391] Server Error
+Uncaught Error: Profile for player j97664s16pgjkz3qx4dwv62qt17sgr31 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   📊 Players: 0/30, Matched: 22
+   ✅ Tactic created
+✅ Leicester City COMPLETE
+
+
+[12/20] Starting Liverpool...
+
+======================================================================
+🏴 IMPORTING: Liverpool
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 32 players, Manager: Arne Slot
+   ✅ Manager: Arne Slot
+   ✅ Team: Liverpool
+   🔍 Scraping FBRef...
+   ✅ Found 25 players
+   ❌ [22] Harvey Elliott: [Request ID: ba95996ffed756db] Server Error
+Uncaught Error: Profile for player j97e4ncsm3jk9gwgbmgbk5fph97shvk4 in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   📊 Players: 24/25, Matched: 24
+   ✅ Tactic created
+✅ Liverpool COMPLETE
+
+
+[13/20] Starting Manchester City...
+
+======================================================================
+🏴 IMPORTING: Manchester City
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 32 players, Manager: Pep Guardiola
+   ✅ Manager: Pep Guardiola
+   ✅ Team: Manchester City
+   🔍 Scraping FBRef...
+   ✅ Found 30 players
+   📊 Players: 30/30, Matched: 25
+   ✅ Tactic created
+✅ Manchester City COMPLETE
+
+
+[14/20] Starting Manchester Utd...
+
+======================================================================
+🏴 IMPORTING: Manchester Utd
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 26 players, Manager: Ruben Amorim
+   ✅ Manager: Ruben Amorim
+   ✅ Team: Manchester United
+   🔍 Scraping FBRef...
+   ✅ Found 24 players
+   📊 Players: 24/24, Matched: 23
+   ✅ Tactic created
+✅ Manchester Utd COMPLETE
+
+
+[15/20] Starting Newcastle Utd...
+
+======================================================================
+🏴 IMPORTING: Newcastle Utd
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 29 players, Manager: Eddie Howe
+   ✅ Manager: Eddie Howe
+   ✅ Team: Newcastle United
+   🔍 Scraping FBRef...
+   ✅ Found 24 players
+   📊 Players: 24/24, Matched: 23
+   ✅ Tactic created
+✅ Newcastle Utd COMPLETE
+
+
+[16/20] Starting Nott'ham Forest...
+
+======================================================================
+🏴 IMPORTING: Nott'ham Forest
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 28 players, Manager: Ange Postecoglou
+   ✅ Manager: Ange Postecoglou
+   ✅ Team: Nottingham Forest
+   🔍 Scraping FBRef...
+   ✅ Found 29 players
+   📊 Players: 29/29, Matched: 27
+   ✅ Tactic created
+✅ Nott'ham Forest COMPLETE
+
+
+[17/20] Starting Southampton...
+
+======================================================================
+🏴 IMPORTING: Southampton
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 30 players, Manager: Will Still
+   ✅ Manager: Will Still
+   ✅ Team: Southampton
+   🔍 Scraping FBRef...
+   ✅ Found 30 players
+   ❌ [18] Mads Roerslev: [Request ID: 58bfb50824ec2329] Server Error
+Uncaught Error: Profile for player j97bng0qer0tfq13fw6svbj5eh7sg1db in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   ❌ [27] Tyler Dibling: [Request ID: 971fc50fa1d1b545] Server Error
+Uncaught Error: Profile for player j974hb976p16ktcq47fj53mdxn7shbeg in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   📊 Players: 28/30, Matched: 25
+   ✅ Tactic created
+✅ Southampton COMPLETE
+
+
+[18/20] Starting Tottenham...
+
+======================================================================
+🏴 IMPORTING: Tottenham
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 34 players, Manager: Thomas Frank
+   ✅ Manager: Thomas Frank
+   ✅ Team: Tottenham
+   🔍 Scraping FBRef...
+   ✅ Found 25 players
+   📊 Players: 25/25, Matched: 20
+   ✅ Tactic created
+✅ Tottenham COMPLETE
+
+
+[19/20] Starting West Ham...
+
+======================================================================
+🏴 IMPORTING: West Ham
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 26 players, Manager: Nuno Espírito Santo
+   ✅ Manager: Nuno Espírito Santo
+   ✅ Team: West Ham
+   🔍 Scraping FBRef...
+   ✅ Found 27 players
+   ❌ [7] Mateus Fernandes: [Request ID: 0157f0ce00252f70] Server Error
+Uncaught Error: Profile for player j97ea7087vc4j2qp1k8w8re5yx7shv8c in season jh76d8z1p7wqpyyhkjav7g7vvd7sf7c1 already exists
+    at handler (../convex/profiles.ts:196:8)
+
+   📊 Players: 26/27, Matched: 24
+   ✅ Tactic created
+✅ West Ham COMPLETE
+
+
+[20/20] Starting Wolves...
+
+======================================================================
+🏴 IMPORTING: Wolves
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 26 players, Manager: Vítor Pereira
+   ✅ Manager: Vítor Pereira
+   ✅ Team: Wolves
+   🔍 Scraping FBRef...
+   ✅ Found 24 players
+   📊 Players: 24/24, Matched: 21
+   ✅ Tactic created
+✅ Wolves COMPLETE
+
+
+======================================================================
+📊 IMPORT COMPLETE
+======================================================================
+Teams: 20/20 successful
+Players: 474 imported
+Duration: 109.9 minutes
+======================================================================
+✅ Arsenal: 0 players
+✅ Aston Villa: 29 players
+✅ Bournemouth: 27 players
+✅ Brentford: 24 players
+✅ Brighton: 24 players
+✅ Chelsea: 28 players
+✅ Crystal Palace: 26 players
+✅ Everton: 27 players
+✅ Fulham: 25 players
+✅ Ipswich Town: 30 players
+✅ Leicester City: 0 players
+✅ Liverpool: 24 players
+✅ Manchester City: 30 players
+✅ Manchester Utd: 24 players
+✅ Newcastle Utd: 24 players
+✅ Nott'ham Forest: 29 players
+✅ Southampton: 28 players
+✅ Tottenham: 25 players
+✅ West Ham: 26 players
+✅ Wolves: 24 players

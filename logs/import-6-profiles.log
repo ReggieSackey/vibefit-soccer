@@ -1,0 +1,92 @@
+{
+  "timestamp": "2025-10-16T22:32:07.936Z",
+  "results": {
+    "created": 524,
+    "skipped": 0,
+    "failed": 0,
+    "teams": [
+      {
+        "name": "Arsenal",
+        "count": 26
+      },
+      {
+        "name": "Aston Villa",
+        "count": 29
+      },
+      {
+        "name": "Bournemouth",
+        "count": 28
+      },
+      {
+        "name": "Brentford",
+        "count": 25
+      },
+      {
+        "name": "Brighton",
+        "count": 24
+      },
+      {
+        "name": "Burnley",
+        "count": 25
+      },
+      {
+        "name": "Chelsea",
+        "count": 28
+      },
+      {
+        "name": "Crystal Palace",
+        "count": 27
+      },
+      {
+        "name": "Everton",
+        "count": 27
+      },
+      {
+        "name": "Fulham",
+        "count": 25
+      },
+      {
+        "name": "Leeds United",
+        "count": 26
+      },
+      {
+        "name": "Liverpool",
+        "count": 25
+      },
+      {
+        "name": "Manchester City",
+        "count": 30
+      },
+      {
+        "name": "Manchester Utd",
+        "count": 24
+      },
+      {
+        "name": "Newcastle Utd",
+        "count": 24
+      },
+      {
+        "name": "Nott'ham Forest",
+        "count": 29
+      },
+      {
+        "name": "Sunderland",
+        "count": 26
+      },
+      {
+        "name": "Tottenham",
+        "count": 25
+      },
+      {
+        "name": "West Ham",
+        "count": 27
+      },
+      {
+        "name": "Wolves",
+        "count": 24
+      }
+    ]
+  },
+  "duration": 11726.54,
+  "status": "success"
+}

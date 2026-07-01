@@ -1,0 +1,58 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: ⚙️  suppress all logs with { quiet: true }
+
+======================================================================
+🧪 TEST 1: CREATE BURNLEY (New Team)
+======================================================================
+
+📡 Step 1: Fetch football-data.org...
+   ✅ Manager: Scott Parker
+   ✅ Short name: Burnley
+
+👔 Step 2: Create manager...
+   ✅ Manager ID: jx71vrjab4t0t1tx7m66q9de557sggtn
+
+🏴 Step 3: Create team...
+   ✅ Team ID: js7a4t365fr995zv91wex9k5s57shzm9
+      🔍 Scraping formation frequency...
+         Primary: 5-4-1 (5 times)
+         All: {"5-4-1":5,"4-2-3-1":2,"4-4-2":1,"3-4-1-2":1}
+      📥 Scraping match logs for tactical sliders...
+         Defense: 16 stats
+         Shooting: 13 stats
+         Passing: 20 stats
+         Passing Types: 15 stats
+         GCA: 14 stats
+      📊 Core sliders:
+         Press: 0.28
+         Directness: 0.56
+         Width: 1.00
+      📊 Detailed sliders:
+         Pressing.high: 0.10
+         Attack.shotVolume: 84
+         Buildup.totalPasses: 2453
+
+⚽ Step 4: Create tactic...
+
+❌ TEST FAILED: [Request ID: 8b9adbc4566645a2] Server Error
+Uncaught Error: Slider attack.crosses must be between 0 and 1
+    at <anonymous> (../convex/tactics.ts:140:19)
+    at forEach [as forEach] (<anonymous>)
+    at validateSlider (../convex/tactics.ts:136:29)
+    at <anonymous> (../convex/tactics.ts:143:7)
+    at forEach [as forEach] (<anonymous>)
+    at validateSlider (../convex/tactics.ts:136:29)
+    at handler (../convex/tactics.ts:152:26)
+
+Error: [Request ID: 8b9adbc4566645a2] Server Error
+Uncaught Error: Slider attack.crosses must be between 0 and 1
+    at <anonymous> (../convex/tactics.ts:140:19)
+    at forEach [as forEach] (<anonymous>)
+    at validateSlider (../convex/tactics.ts:136:29)
+    at <anonymous> (../convex/tactics.ts:143:7)
+    at forEach [as forEach] (<anonymous>)
+    at validateSlider (../convex/tactics.ts:136:29)
+    at handler (../convex/tactics.ts:152:26)
+
+    at ConvexHttpClient.mutationInner (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:383:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async ConvexHttpClient.processMutationQueue (/Users/reg/Documents/GitHub/vibefit-soccer/node_modules/convex/src/browser/http_client.ts:398:24)

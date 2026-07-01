@@ -1,0 +1,89 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+
+======================================================================
+🧪 TEST 1: CREATE BURNLEY (New Team)
+======================================================================
+
+📡 Step 1: Fetch football-data.org...
+   ✅ Coach: Scott Parker
+   ✅ Coach DOB: 1980-10-13
+   ✅ Coach Nationality: England
+   ✅ Short name: Burnley
+   ✅ Crest: https://crests.football-data.org/328.png
+
+👔 Step 2: Create manager...
+   ✅ Manager ID: jx74qw6h8pym75y3z7dqddsgcd7sg2sm
+
+🏴 Step 3: Create team...
+   ✅ Team ID: js7c0mng1c8tz8t9mt56p2ve3x7sgxzh
+      🔍 Scraping formation frequency...
+         Primary: 5-4-1 (5 times)
+      📥 Scraping match logs for tactical sliders...
+         ✅ Defense: 16 stats
+         ✅ Shooting: 13 stats
+         ✅ Passing: 20 stats
+         ✅ Passing Types: 15 stats
+         ✅ GCA: 14 stats
+         ✅ Possession: 22 stats
+      📊 Core sliders: Press=0.28, Direct=0.56, Width=0.56
+      📊 Attack accuracy: 0.37
+      📊 Buildup passCompletion: 0.73
+
+⚽ Step 4: Create tactic...
+   ✅ Tactic ID: jn753q331p4c1sj87hcmf03sg17sgcq6
+   ✅ Formation: 5-4-1
+   ✅ Team linked to tactic
+
+👤 Step 5: Scrape FBRef for ONE player...
+   ✅ Found: Martin Dúbravka (3a949a25)
+   ✅ DOB: 1989-01-15
+   ✅ Height/Weight: 190cm, 83kg
+   ✅ Foot: R
+   ✅ Positions: GK
+   ✅ Image: Yes
+   ✅ Stats: 630min, 7apps, 0g, 0a
+   ✅ Player & Profile created
+
+✅ BURNLEY CREATE TEST COMPLETE
+
+
+======================================================================
+🧪 TEST 2: UPDATE ARSENAL (Existing Team)
+======================================================================
+
+🔍 Step 1: Find Arsenal...
+   ✅ Team ID: js7evf8kyhmdkas01hjm4wr1vs7sh3ee
+
+📡 Step 2: Update team metadata...
+   ✅ Coach: Mikel Arteta
+   ✅ Coach DOB: 1982-03-26
+   ✅ Short name: Arsenal
+      🔍 Scraping formation frequency...
+         Primary: 4-3-3 (9 times)
+      📥 Scraping match logs for tactical sliders...
+         ✅ Defense: 16 stats
+         ✅ Shooting: 13 stats
+         ✅ Passing: 20 stats
+         ✅ Passing Types: 15 stats
+         ✅ GCA: 14 stats
+         ✅ Possession: 22 stats
+      📊 Core sliders: Press=0.33, Direct=0.39, Width=0.94
+      📊 Attack accuracy: 0.29
+      📊 Buildup passCompletion: 0.83
+
+⚽ Step 3: Update tactic...
+   ✅ Tactic updated: 4-3-3
+
+👤 Step 4: Update ONE player...
+   🔍 Player: Gabriel Magalhães (67ac5bb8)
+   ✅ DOB: 1997-12-19
+   ✅ Height/Weight: 190cm, 78kg
+   ✅ Stats: 630min, 7apps
+   ✅ Player & Profile updated
+
+✅ ARSENAL UPDATE TEST COMPLETE
+
+
+======================================================================
+✅ ALL TESTS PASSED - READY FOR FULL MEGA ENRICHMENT
+======================================================================

@@ -1,0 +1,146 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+
+======================================================================
+🔍 FBREF ENRICHMENT - Player Data Scraping
+======================================================================
+Mode: LIVE ENRICHMENT
+Rate limit: 7 seconds between requests
+Max teams: All (20)
+
+📊 Found 1 teams to process
+
+📋 STAGE 1: Scraping team pages for player IDs
+   Processing 1 teams...
+
+   📥 Fetching Arsenal FC...
+      URL: https://fbref.com/en/squads/18bb7c10/2025-2026/Arsenal-Stats
+      ✅ Found 26 players
+
+   ✅ Scraped 1 teams, found 26 player links
+
+🔗 STAGE 2: Matching players to database
+
+   ✅ Matched: 26 players
+   ⚠️  Unmatched: 0 players
+   Match rate: 100.0%
+
+👤 STAGE 3: Scraping individual player pages
+   Processing 26 players...
+   Estimated time: ~4 minutes
+
+   [1/26] Gabriel Magalhães (Arsenal FC)
+   ⏳ Rate limit: waiting 6.7s...
+      Foot: L, Positions: DF
+      ✅ Updated player
+   [2/26] David Raya (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: R, Positions: GK
+      ✅ Updated player
+   [3/26] Viktor Gyökeres (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: R, Positions: FW, MF
+      ✅ Updated player
+   [4/26] Riccardo Calafiori (Arsenal FC)
+   ⏳ Rate limit: waiting 6.3s...
+      Foot: L, Positions: DF
+      ✅ Updated player
+   [5/26] Martín Zubimendi (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: R, Positions: MF
+      ✅ Updated player
+   [6/26] Declan Rice (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: R, Positions: DF, MF
+      ✅ Updated player
+   [7/26] Jurriën Timber (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: R, Positions: DF
+      ✅ Updated player
+   [8/26] William Saliba (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: R, Positions: DF
+      ✅ Updated player
+   [9/26] Bukayo Saka (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: L, Positions: DF, FW, MF
+      ✅ Updated player
+   [10/26] Noni Madueke (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: L, Positions: FW, MF
+      ✅ Updated player
+   [11/26] Martin Ødegaard (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: L, Positions: FW, MF
+      ✅ Updated player
+   [12/26] Eberechi Eze (Arsenal FC)
+   ⏳ Rate limit: waiting 6.3s...
+      Foot: R, Positions: FW, MF
+      ✅ Updated player
+   [13/26] Leandro Trossard (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: R, Positions: FW, MF
+      ✅ Updated player
+   [14/26] Mikel Merino (Arsenal FC)
+   ⏳ Rate limit: waiting 6.3s...
+      Foot: L, Positions: MF
+      ✅ Updated player
+   [15/26] Cristhian Mosquera (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: Unknown, Positions: DF
+      ✅ Updated player
+   [16/26] Gabriel Martinelli (Arsenal FC)
+   ⏳ Rate limit: waiting 6.5s...
+      Foot: R, Positions: FW, MF
+      ✅ Updated player
+   [17/26] Ben White (Arsenal FC)
+   ⏳ Rate limit: waiting 6.5s...
+      Foot: R, Positions: DF
+      ✅ Updated player
+   [18/26] Ethan Nwaneri (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: Unknown, Positions: MF
+      ✅ Updated player
+   [19/26] Myles Lewis-Skelly (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: Unknown, Positions: DF
+      ✅ Updated player
+   [20/26] Kai Havertz (Arsenal FC)
+   ⏳ Rate limit: waiting 6.5s...
+      Foot: L, Positions: FW, MF
+      ✅ Updated player
+   [21/26] Max Dowman (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: Unknown, Positions: MF
+      ✅ Updated player
+   [22/26] Andre Annous (Arsenal FC)
+   ⏳ Rate limit: waiting 6.5s...
+      Foot: Unknown, Positions: FW
+      ✅ Updated player
+   [23/26] Kepa Arrizabalaga (Arsenal FC)
+   ⏳ Rate limit: waiting 6.5s...
+      Foot: R, Positions: GK
+      ✅ Updated player
+   [24/26] Piero Hincapié (Arsenal FC)
+   ⏳ Rate limit: waiting 5.9s...
+      Foot: L, Positions: DF
+      ✅ Updated player
+   [25/26] Jakub Kiwior (Arsenal FC)
+   ⏳ Rate limit: waiting 5.1s...
+      Foot: L, Positions: DF, MF
+      ✅ Updated player
+   [26/26] Christian Nørgaard (Arsenal FC)
+   ⏳ Rate limit: waiting 6.4s...
+      Foot: R, Positions: MF
+      ✅ Updated player
+
+======================================================================
+✅ ENRICHMENT COMPLETE
+======================================================================
+Teams scraped:    1
+Players found:    26
+Players matched:  26
+Players enriched: 26
+Players failed:   0
+Duration:         3.1 minutes
+======================================================================
+

@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Dark Tech Base Colors */
+  --bg-base: #0a0a0a;
+  --bg-surface: #111111;
+  --bg-elevated: #1a1a1a;
+  --bg-panel: #0f0f0f;
+  
+  /* Tech Accent Colors */
+  --accent-cyan: #00d9ff;
+  --accent-blue: #0066ff;
+  --accent-purple: #7c3aed;
+  --accent-blue-light: #3b82f6;
+  
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-muted: #666666;
+  
+  /* Border Colors */
+  --border-base: rgba(0, 217, 255, 0.2);
+  --border-accent: rgba(0, 217, 255, 0.4);
+  --border-glow: rgba(0, 217, 255, 0.6);
+  
+  /* Gradients */
+  --gradient-tech: linear-gradient(135deg, #0066ff 0%, #7c3aed 100%);
+  --gradient-cyan: linear-gradient(135deg, #00d9ff 0%, #0066ff 100%);
+  
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.011em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+button {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Grid Pattern Utilities */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.grid-pattern-dense {
+  background-image: 
+    linear-gradient(rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Glow Effects */
+.glow-cyan {
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.3), 0 0 20px rgba(0, 217, 255, 0.1);
+}
+
+.glow-cyan-hover:hover {
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.5), 0 0 30px rgba(0, 217, 255, 0.2);
+  transition: box-shadow 0.2s ease;
+}
+
+.glow-blue {
+  box-shadow: 0 0 10px rgba(0, 102, 255, 0.3), 0 0 20px rgba(0, 102, 255, 0.1);
+}
+
+.glow-purple {
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.3), 0 0 20px rgba(124, 58, 237, 0.1);
+}
+
+/* Technical Borders */
+.border-tech {
+  border: 1px solid var(--border-base);
+}
+
+.border-tech-accent {
+  border: 1px solid var(--border-accent);
+}
+
+.border-tech-glow {
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 0 8px rgba(0, 217, 255, 0.3);
+}
+
+/* Modern font for Technical Data */
+.tech-text {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* HUD-like Indicators */
+.hud-indicator {
+  position: relative;
+  padding: 2px 8px;
+  background: rgba(0, 217, 255, 0.1);
+  border: 1px solid var(--border-base);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hud-indicator::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-cyan);
 }

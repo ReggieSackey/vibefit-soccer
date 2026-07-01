@@ -1,0 +1,84 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: ⚙️  enable debug logging with { debug: true }
+
+═══════════════════════════════════════════════════════════
+  📊 SCRIPT 6: IMPORT PLAYER PROFILES (COMPLETE STATS)
+═══════════════════════════════════════════════════════════
+
+Season: 2025/2026
+Mode: LIVE
+
+✨ NEW: Per-competition extraction with weighted composites
+📊 Extracts 129+ stats per player from ALL competitions
+
+⚠️  This script takes 45-60 minutes due to rate limiting
+
+[19:09:00] Found season: jh7113wtw2pnt6wce8bxt7ce797skqz5
+[19:09:00] Found 20 teams
+
+
+[█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 5% (1/20)
+
+📊  Arsenal
+────────────────────────────────────────────────────────────
+[19:09:12] Found 26 players on team page
+      [1/26] Player 67ac5bb8...
+[19:09:26] Profile exists: jd7f1kkbm97q1d42mfdcrwv4x17sk4aw
+[19:09:26] ✅ 814min | 1g | 3 comps | 128 stats
+      [2/26] Player 98ea5115...
+[19:09:41] Profile exists: jd7da6cdn9fvkgk9g7mrt50v4h7sjyvq
+[19:09:41] ✅ 810min | 0g | 3 comps | 120 stats
+      [3/26] Player 4d5a9185...
+[19:09:52] Profile exists: jd70r4yq48ngzqqdxfw2t8hweh7skj72
+[19:09:52] ✅ 750min | 2g | 3 comps | 128 stats
+      [4/26] Player aded8e6f...
+[19:10:05] Profile exists: jd747899v2k6sva5svz7g486sh7sj6de
+[19:10:05] ✅ 613min | 1g | 3 comps | 128 stats
+      [5/26] Player 3ee0dd59...
+[19:10:19] Profile exists: jd7ejayc7jewh0pvrhedhty4617sjzna
+[19:10:19] ✅ 771min | 2g | 3 comps | 128 stats
+      [6/26] Player 1c7012b8...
+[19:10:33] Profile exists: jd7cfmcgzfm22yf4hqstq39c6s7sjv1m
+[19:10:33] ✅ 676min | 1g | 3 comps | 128 stats
+      [7/26] Player 41034650...
+[19:10:46] Profile exists: jd7fmc1z252cjcfbpt44h2b33x7skz98
+[19:10:46] ✅ 645min | 2g | 3 comps | 128 stats
+      [8/26] Player 972aeb2a...
+[19:11:00] Profile exists: jd72myj22pd1sbfcr5cn7kbrtd7sk63b
+[19:11:00] ✅ 589min | 0g | 3 comps | 127 stats
+      [9/26] Player bc7dc64d...
+[19:11:13] Profile exists: jd7c63ehmkwm4vpfdtwdht6svs7sj8wk
+[19:11:13] ✅ 426min | 2g | 3 comps | 128 stats
+      [10/26] Player bf34eebd...
+[19:11:27] Profile exists: jd7a3gk2ybgzn93xmvrgk17jz57sk2sa
+[19:11:27] ✅ 393min | 0g | 2 comps | 128 stats
+      [11/26] Player 79300479...
+[19:11:41] Profile exists: jd77c5kdwye8cmqffk4f10c46x7sjz7n
+[19:11:41] ✅ 293min | 0g | 2 comps | 128 stats
+      [12/26] Player ae4fc6a4...
+[19:11:54] Profile exists: jd7b7gk8ptrfdrvdrvhyczatwn7sk78d
+[19:11:54] ✅ 341min | 0g | 4 comps | 128 stats
+      [13/26] Player 38ceb24a...
+[19:12:08] Profile exists: jd726q19bn75zygk13mtx0jxdn7sjwva
+[19:12:08] ✅ 402min | 0g | 3 comps | 128 stats
+      [14/26] Player d080ed5e...
+[19:12:20] Profile exists: jd7dkgjg8vffsaw5wc0mhgakgn7skjcx
+[19:12:20] ✅ 462min | 1g | 3 comps | 128 stats
+      [15/26] Player dc1ce4f5...
+[19:12:32] Profile exists: jd77e0dj9w705h42a7950cptj57ska1c
+[19:12:32] ✅ 445min | 0g | 3 comps | 123 stats
+      [16/26] Player 48a5a5d6...
+[19:12:45] Profile exists: jd7cxy9pkabesv9zkmr4v1x0k57skt4h
+[19:12:45] ✅ 357min | 1g | 3 comps | 128 stats
+      [17/26] Player 35e413f1...
+[19:12:59] Profile exists: jd7eqne550vc804mj0ajf8rcdn7skv3z
+[19:12:59] ✅ 197min | 0g | 3 comps | 127 stats
+      [18/26] Player 7f94982c...
+[19:13:11] Profile exists: jd7124a31krsjzdma1eaavtfts7skpqg
+[19:13:11] ✅ 239min | 0g | 3 comps | 128 stats
+      [19/26] Player 5dff6c28...
+[19:13:24] Profile exists: jd72041m9h3abbq78ea4s4rrs57sk41f
+[19:13:24] ✅ 268min | 0g | 3 comps | 123 stats
+      [20/26] Player fed7cb61...
+[19:13:38] Profile exists: jd77zgrkbp1y3x65wjgms88vzn7sj8qp
+[19:13:38] ✅ 31min | 0g | 1 comps | 122 stats
+      [21/26] Player 9008bb70...

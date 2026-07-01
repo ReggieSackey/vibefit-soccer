@@ -1,0 +1,30 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+
+======================================================================
+🏴 IMPORTING: Arsenal
+======================================================================
+   📡 Fetching team data...
+   ✅ Got 27 players, Manager: Mikel Arteta
+   ✅ Manager: jx7bc5d2zms12h7bn8sv82v4sx7sgxvh
+   ✅ Team: js79a4gcrnnyy8822fqzdjzzed7shxed
+   🔍 Scraping FBRef...
+   ✅ Found 26 players
+
+   👤 TEST PLAYER: Gabriel Magalhães
+      Foot: L, Pos: DF,CB
+      Stats: 1m 1g 1a
+      Match: Gabriel
+      ✅ Player: j977hp9nzm8kp0ddws3ht6hvxn7shm0p
+      ✅ Profile created
+   ✅ Tactic: jn70zyhha32kvx2k5r5r2n8djh7sgkew
+
+======================================================================
+✅ COMPLETE
+======================================================================
+
+📊 Result: {
+  teamId: 'js79a4gcrnnyy8822fqzdjzzed7shxed',
+  managerId: 'jx7bc5d2zms12h7bn8sv82v4sx7sgxvh',
+  tacticId: 'jn70zyhha32kvx2k5r5r2n8djh7sgkew',
+  playerId: '67ac5bb8'
+}

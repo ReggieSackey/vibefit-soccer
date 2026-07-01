@@ -1,0 +1,82 @@
+[dotenv@17.2.3] injecting env (4) from .env.local -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+
+======================================================================
+🚀 VIBEFIT SOCCER - COMPLETE 2025/26 IMPORT
+======================================================================
+Mode: Team-by-Team Interactive Import
+Season: 2025/26
+Teams: Premier League (20 teams)
+======================================================================
+
+📋 Teams to import (alphabetical order):
+   1. Arsenal
+   2. Aston Villa
+   3. Bournemouth
+   4. Brentford
+   5. Brighton
+   6. Chelsea
+   7. Crystal Palace
+   8. Everton
+   9. Fulham
+   10. Ipswich Town
+   11. Leicester City
+   12. Liverpool
+   13. Manchester City
+   14. Manchester Utd
+   15. Newcastle Utd
+   16. Nott'ham Forest
+   17. Southampton
+   18. Tottenham
+   19. West Ham
+   20. Wolves
+
+⚠️  NOTE: This script will pause after each team for your confirmation.
+Press Ctrl+C at any time to stop.
+
+
+======================================================================
+🏴 IMPORTING: Arsenal
+======================================================================
+   ✅ Mapped to: Arsenal
+   📌 FBRef ID: 18bb7c10
+   📌 Football-Data ID: 57
+   📡 Fetching team 57 from football-data.org...
+   ✅ Got team data: 27 players in squad
+   👔 Manager: Mikel Arteta
+   💾 Creating manager: Mikel Arteta...
+   ✅ Manager created: jx7bt15m51sj7fpfqsvp6a29097sh5zv
+   💾 Creating team: Arsenal...
+   ✅ Team created: js70ctbd3ddwyg8h86k6g73fyh7sg31y
+   🔍 Scraping FBRef for player list...
+   📥 Scraping FBRef team page: https://fbref.com/en/squads/18bb7c10/2025-2026/
+   ✅ Found 201 players on FBRef
+   👥 Processing 201 players...
+
+   [1/201] Gabriel Magalhães
+      📄 Scraping player page...
+      Foot: Left, Positions: DF, CB
+      Stats: 0min, 0g, 0a
+      ✅ Matched to: Gabriel
+      ❌ Error processing player: Error: [Request ID: daabbeafb38a5eb5] Server Error
+ArgumentValidationError: Object is missing the required field `externalId`. Consider wrapping the field validator in `v.optional(...)` if this is expected.
+
+Object: {external: {id: "67ac5bb8", source: "fbref"}, foot: "Left", name: "Gabriel Magalhães", positions: ["DF", "CB"]}
+Validator: v.object({dob: v.optional(v.string()), externalId: v.string(), foot: v.union(v.literal("L"), v.literal("R"), v.literal("B")), imageUrl: v.optional(v.string()), name: v.string(), positions: v.array(v.string()), source: v.string()})
+
+
+
+   [2/201] David Raya
+      📄 Scraping player page...
+      Foot: Right, Positions: GK
+      Stats: 0min, 0g, 0a
+      ✅ Matched to: David Raya
+      ❌ Error processing player: Error: [Request ID: cbaf57dd700799b7] Server Error
+ArgumentValidationError: Object is missing the required field `externalId`. Consider wrapping the field validator in `v.optional(...)` if this is expected.
+
+Object: {external: {id: "98ea5115", source: "fbref"}, foot: "Right", name: "David Raya", positions: ["GK"]}
+Validator: v.object({dob: v.optional(v.string()), externalId: v.string(), foot: v.union(v.literal("L"), v.literal("R"), v.literal("B")), imageUrl: v.optional(v.string()), name: v.string(), positions: v.array(v.string()), source: v.string()})
+
+
+
+   [3/201] Viktor Gyökeres
+      📄 Scraping player page...

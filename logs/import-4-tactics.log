@@ -1,0 +1,91 @@
+{
+  "timestamp": "2025-10-16T07:21:53.343Z",
+  "results": {
+    "created": 20,
+    "failed": 0,
+    "tactics": [
+      {
+        "team": "Arsenal",
+        "id": "jn7874r1m52abgdqafh9b7bstn7sk6ez"
+      },
+      {
+        "team": "Aston Villa",
+        "id": "jn7bb8f4bez992an73j9ww8nzd7skjvt"
+      },
+      {
+        "team": "Bournemouth",
+        "id": "jn73cgtf5b6bewrd2m364k6wq17sj79j"
+      },
+      {
+        "team": "Brentford",
+        "id": "jn76wk14dvn2ms3rt5atgtaj497skchd"
+      },
+      {
+        "team": "Brighton",
+        "id": "jn78racxfdgb288dae3ha15b4n7sk6nb"
+      },
+      {
+        "team": "Burnley",
+        "id": "jn7020vnyvxcv2qvakfbdcapp17sj9ch"
+      },
+      {
+        "team": "Chelsea",
+        "id": "jn7fn8bkrjf54pt23gz97g8hdx7sjp2m"
+      },
+      {
+        "team": "Crystal Palace",
+        "id": "jn7fckw9exngnwtewb30tqvef97skgq0"
+      },
+      {
+        "team": "Everton",
+        "id": "jn74xv71wjc8p76n087wxb9kad7skw4p"
+      },
+      {
+        "team": "Fulham",
+        "id": "jn7afcemtn1xcytvydwrfqczbx7sk2b9"
+      },
+      {
+        "team": "Leeds United",
+        "id": "jn7fjy9bb7h0fz0nej60xhbte57sjydv"
+      },
+      {
+        "team": "Liverpool",
+        "id": "jn77dghgszga787c3vq4rzsvqs7skrd8"
+      },
+      {
+        "team": "Manchester City",
+        "id": "jn7dj7nc44jfm4v4m523szznv17sj4cs"
+      },
+      {
+        "team": "Manchester Utd",
+        "id": "jn7ddpqds7k9p67kg70xbm93vx7sk9x7"
+      },
+      {
+        "team": "Newcastle Utd",
+        "id": "jn76yktcqwt31e5tf10p5tfnj97skxbf"
+      },
+      {
+        "team": "Nott'ham Forest",
+        "id": "jn76ke3nhxnn2s4ybp6fd50r217sjje9"
+      },
+      {
+        "team": "Sunderland",
+        "id": "jn7chnc4rqm6kpbbym9vhb29cn7sjr6z"
+      },
+      {
+        "team": "Tottenham",
+        "id": "jn73n4mczhax1hg1y81th3r9197sjjpm"
+      },
+      {
+        "team": "West Ham",
+        "id": "jn73h438fsw3dq1cw99nwfskfd7skbzw"
+      },
+      {
+        "team": "Wolves",
+        "id": "jn7dxdmqg815pce40za7ekb4js7sjrxn"
+      }
+    ]
+  },
+  "duration": 3327.941,
+  "status": "success"
+}
