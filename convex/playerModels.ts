@@ -21,9 +21,17 @@ export const recomputeForCompetition = mutation({
     competition: v.string(),
     seasonYear: v.optional(v.string()),
     limit: v.optional(v.number()),
+    // Process only rows [offset, offset+size) of the cohort. The FULL cohort is
+    // still read for peer-normalization, so results are identical to a single
+    // full run — this only bounds per-mutation work so large leagues fit
+    // Convex's mutation time budget. Omit for the legacy full pass.
+    window: v.optional(v.object({ offset: v.number(), size: v.number() })),
   },
   handler: async (ctx, args) => {
-    const limit = Math.min(args.limit ?? 400, 500);
+    // Cohort-read cap. Work per mutation is bounded by `window`, not by this,
+    // so it only needs to exceed the largest league-season (~800 rows for a
+    // Big-5 league incl. small-sample players). Guarded by the loader.
+    const limit = Math.min(args.limit ?? 2000, 2000);
     const season = await ctx.db.get(args.seasonId);
     if (!season) throw new Error("Season not found");
 
@@ -45,10 +53,15 @@ export const recomputeForCompetition = mutation({
       stats = bySeason.filter((r) => r.competition === args.competition);
     }
 
+    // Cohort is ALWAYS the full set (normalization must not depend on the window).
     const cohort = stats.map((s) => s.per90);
+    // Only the work loop is windowed.
+    const toProcess = args.window
+      ? stats.slice(args.window.offset, args.window.offset + args.window.size)
+      : stats;
     let upserted = 0;
 
-    for (const row of stats) {
+    for (const row of toProcess) {
       const player = await ctx.db.get(row.playerId);
       if (!player) continue;
 
@@ -164,7 +177,7 @@ export const recomputeForCompetition = mutation({
       upserted++;
     }
 
-    return { upserted, cohortSize: cohort.length, competition: args.competition };
+    return { upserted, cohortSize: cohort.length, competition: args.competition, processed: toProcess.length };
   },
 });
 

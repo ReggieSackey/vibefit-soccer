@@ -263,11 +263,18 @@ export function rollupMatchPlayers(
   return out;
 }
 
-/** Unicode-fold + collapse so "Caoimhín Kelleher" ≈ "Caoimhin Kelleher". */
+/**
+ * Unicode-fold + collapse so "Caoimhín Kelleher" ≈ "Caoimhin Kelleher".
+ * Also folds curly punctuation ("O’Reilly" → "o'reilly") and drops periods,
+ * since sources disagree on typography for the same person.
+ */
 export function normalizePlayerName(name: string): string {
   return name
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u2018\u2019\u02BC]/g, "'") // curly single quotes → '
+    .replace(/[\u201C\u201D]/g, '"') // curly double quotes → "
+    .replace(/\./g, "")
     .toLowerCase()
     .replace(/\s+/g, " ")
     .trim();
