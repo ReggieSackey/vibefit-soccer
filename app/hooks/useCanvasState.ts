@@ -12,7 +12,8 @@ import { Id } from "@/convex/_generated/dataModel";
 export interface PlayerAssignment {
   roleId: string;
   playerId: Id<"players">;
-  profileId: Id<"profiles">;
+  /** Id of the squad row the player was taken from (a `playerSeasonStats` row). */
+  rowId: string;
   playerName: string;
   position: string;
   fitScore: number;
@@ -36,9 +37,10 @@ export function useCanvasState(
   const [positionFilter, setPositionFilter] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<"starting" | "bench" | "market">("starting");
 
-  // Get squad (for bench section) - only if clubId and seasonId provided
+  // Squad from the warehouse. (`api.teams.getSquad` reads the legacy `profiles`
+  // table, which only has 2025/26 data — the 2026/27 stats live here.)
   const squad = useQuery(
-    api.teams.getSquad,
+    api.playerSeasonStats.getSquad,
     clubId && seasonId ? { teamId: clubId, seasonId } : "skip"
   );
 

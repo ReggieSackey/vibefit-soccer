@@ -45,6 +45,57 @@ export const get = query({
 });
 
 /**
+ * The most recent season across all competitions.
+ *
+ * For pages that aren't tied to a club (the standalone canvas) and only need
+ * "the current season" for chat context. Club pages should use
+ * `currentForTeam` instead, so they get their own league's season.
+ */
+export const latest = query({
+  args: {},
+  handler: async (ctx) => {
+    const seasons = await ctx.db.query("seasons").collect();
+    if (seasons.length === 0) return null;
+    return seasons.reduce((latest, s) =>
+      (s.year ?? "") > (latest.year ?? "") ||
+      (s.year === latest.year && s._creationTime > latest._creationTime)
+        ? s
+        : latest
+    );
+  },
+});
+
+/**
+ * Get the most recent season for a team's competition.
+ *
+ * Season rows are per-competition (there is a separate 2026/2027 row for each
+ * league), so a club's season must be looked up by its own league rather than
+ * by taking any row with a matching year.
+ */
+export const currentForTeam = query({
+  args: { teamId: v.id("teams") },
+  handler: async (ctx, args) => {
+    const team = await ctx.db.get(args.teamId);
+    if (!team?.league) return null;
+
+    const seasons = await ctx.db
+      .query("seasons")
+      .withIndex("by_comp", (q) => q.eq("comp", team.league!))
+      .collect();
+    if (seasons.length === 0) return null;
+
+    // Years are "YYYY/YYYY", so the highest string is the most recent season.
+    // Fall back to creation time if the year is missing.
+    return seasons.reduce((latest, s) =>
+      (s.year ?? "") > (latest.year ?? "") ||
+      (s.year === latest.year && s._creationTime > latest._creationTime)
+        ? s
+        : latest
+    );
+  },
+});
+
+/**
  * Get season by year and competition
  * This combination should be unique
  */

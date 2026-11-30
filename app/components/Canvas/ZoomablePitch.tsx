@@ -5,13 +5,14 @@ import { ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 
 interface ZoomablePitchProps {
   children: ReactNode;
+  initialZoom?: number; // Defaults to 1.2 (slightly zoomed in); pass 1 to show the whole pitch
 }
 
 /**
  * Wrapper component that adds zoom and pan functionality to the pitch
  */
-export function ZoomablePitch({ children }: ZoomablePitchProps) {
-  const [zoom, setZoom] = useState(1.2); // Start slightly zoomed in for better readability
+export function ZoomablePitch({ children, initialZoom = 1.2 }: ZoomablePitchProps) {
+  const [zoom, setZoom] = useState(initialZoom); // Start slightly zoomed in for better readability
   const [panX, setPanX] = useState(0);
   const [panY, setPanY] = useState(0);
   const [isPanning, setIsPanning] = useState(false);
@@ -32,10 +33,10 @@ export function ZoomablePitch({ children }: ZoomablePitchProps) {
   }, [minZoom, zoomStep]);
 
   const handleReset = useCallback(() => {
-    setZoom(1.2); // Reset to default zoom level
+    setZoom(initialZoom); // Reset to the starting zoom level
     setPanX(0);
     setPanY(0);
-  }, []);
+  }, [initialZoom]);
 
   // Track spacebar for panning and handle global mouse events for panning
   useEffect(() => {
@@ -232,7 +233,7 @@ export function ZoomablePitch({ children }: ZoomablePitchProps) {
       )}
 
       {/* Zoom Level Indicator */}
-      {zoom !== 1.2 && (
+      {zoom !== initialZoom && (
         <div className="absolute top-2 left-2 z-10 bg-gray-900/90 backdrop-blur-sm rounded px-2 py-1 text-xs text-gray-200 border border-white/20 shadow-lg">
           {Math.round(zoom * 100)}%
         </div>

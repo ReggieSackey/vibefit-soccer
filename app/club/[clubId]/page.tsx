@@ -7,8 +7,8 @@
 
 "use client";
 
-import { use, useEffect, useState, useRef } from "react";
-import { useQuery, useAction } from "convex/react";
+import { use, useState } from "react";
+import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { User, Users, MessageSquare, Layout } from "lucide-react";
@@ -19,6 +19,11 @@ import { PlayerNode } from "@/app/components/Canvas/PlayerNode";
 import { PlayerBench } from "@/app/components/Canvas/PlayerBench";
 import { PlayerMarket } from "@/app/components/Canvas/PlayerMarket";
 import { CanvasChatPanel } from "@/app/components/Chat/CanvasChatPanel";
+import {
+  ObservedShapePanel,
+  shapeToFormation,
+  type ObservedShape,
+} from "@/app/components/Canvas/ObservedShapePanel";
 import { useCanvasState } from "@/app/hooks/useCanvasState";
 import { useContextProvider } from "@/app/hooks/useContextProvider";
 import { useRouter } from "next/navigation";
@@ -41,6 +46,8 @@ interface ClubPageProps {
   }>;
 }
 
+type CenterTab = "observed" | "canvas";
+
 export default function ClubPage({ params }: ClubPageProps) {
   const router = useRouter();
   const { clubId } = use(params);
@@ -49,18 +56,42 @@ export default function ClubPage({ params }: ClubPageProps) {
   // Get club with tactic
   const club = useQuery(api.teams.getWithTactic, { id: clubIdTyped });
   
-  // Get current season (default to most recent)
-  const seasons = useQuery(api.seasons.list, {});
-  const currentSeason = seasons?.[0];
-  
+  // Current season for THIS club's league (season rows are per-competition)
+  const currentSeason = useQuery(api.seasons.currentForTeam, { teamId: clubIdTyped });
+
+  // Real shape from the passing network for this club + season (may be absent)
+  const styleRow = useQuery(api.teamSeasonStyles.getByTeamSeason, {
+    teamId: clubIdTyped,
+    seasonId: currentSeason?._id,
+  });
+  const observedShape = (styleRow?.observedShape ?? null) as ObservedShape | null;
+
+  // The tactical system the fit engine scores against (built from the observed
+  // shape by the shape loader). Needed by fit.evaluateLineup.
+  const system = useQuery(api.systems.getByTeamSeason, {
+    teamId: clubIdTyped,
+    seasonId: currentSeason?._id,
+  });
+
+  // Centre panel tab. The real observed shape is the default once it has loaded,
+  // otherwise the drag-and-drop canvas. Once the user picks a tab we keep it.
+  const [pickedTab, setPickedTab] = useState<CenterTab | null>(null);
+  const centerTab: CenterTab = pickedTab ?? (observedShape ? "observed" : "canvas");
+
   // Canvas state management
   const canvasState = useCanvasState(
     clubIdTyped,
     currentSeason?._id as Id<"seasons"> | undefined
   );
 
-  // Get formation from tactic
-  const formation = club?.tactic ? getFormationFromTactic(club.tactic.formation) : null;
+  // The pitch the interactive canvas draws. Prefer the club's REAL observed
+  // shape; fall back to the old template for clubs that have a tactic but no
+  // pass-network data yet.
+  const formation = observedShape
+    ? shapeToFormation(observedShape)
+    : club?.tactic
+      ? getFormationFromTactic(club.tactic.formation)
+      : null;
 
   // Configure drag sensors (require 5px movement to start drag)
   const sensors = useSensors(
@@ -71,69 +102,42 @@ export default function ClubPage({ params }: ClubPageProps) {
     })
   );
 
-  // Fit calculation state
-  const [teamFitScore, setTeamFitScore] = useState<number | null>(null);
-  const [isCalculatingFit, setIsCalculatingFit] = useState(false);
-  const calculateLineupFit = useAction(api.fitness.calculateLineupFit.calculateFit);
-  const fitCalculationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Calculate fit scores when assignments change (with debouncing)
-  useEffect(() => {
-    // Clear existing timeout
-    if (fitCalculationTimeoutRef.current) {
-      clearTimeout(fitCalculationTimeoutRef.current);
-    }
-
-    // Only calculate if we have required data and at least one assignment
-    if (!club?.tactic || !currentSeason || canvasState.assignments.length === 0) {
-      setTeamFitScore(null);
-      return;
-    }
-
-    // Debounce for 300ms to avoid rapid calculations during drag
-    fitCalculationTimeoutRef.current = setTimeout(async () => {
-      setIsCalculatingFit(true);
-      
-      try {
-        const result = await calculateLineupFit({
-          lineup: canvasState.assignments.map(a => ({
+  // Fit scores for the current lineup, from the fit engine.
+  //
+  // This is a reactive query rather than a debounced action: Convex caches the
+  // result and only refetches when the lineup actually changes, so dragging a
+  // player around never fires stale requests. The engine is evaluated against
+  // the club's observed system, so a player is scored in the real slot.
+  const lineupKey = canvasState.assignments.map((a) => `${a.roleId}:${a.playerId}`).join(",");
+  const canEvaluate = Boolean(system && currentSeason && lineupKey);
+  const fitResult = useQuery(
+    api.fit.evaluateLineup,
+    canEvaluate && system
+      ? {
+          lineup: canvasState.assignments.map((a) => ({
             roleId: a.roleId,
             playerId: a.playerId,
           })),
-          tacticId: club.tactic!._id,
-          seasonId: currentSeason._id,
-        });
+          systemId: system._id,
+          seasonId: currentSeason?._id,
+        }
+      : "skip"
+  );
 
-        // Update team score
-        setTeamFitScore(result.teamScore);
+  // Per-slot fit, keyed by "roleId:playerId". Slots the engine couldn't score
+  // (no model — e.g. goalkeepers) are simply absent, and render unscored.
+  const fitBySlot = new Map<string, number>();
+  for (const r of fitResult?.results ?? []) {
+    if (typeof r.fit === "number") fitBySlot.set(`${r.roleId ?? ""}:${r.playerId}`, r.fit);
+  }
 
-        // Update individual fit scores in assignments (without triggering re-render)
-        canvasState.updateFitScores(result.roleFits.map(rf => ({
-          roleId: rf.roleId,
-          playerId: rf.playerId,
-          fitScore: rf.fit,
-        })));
-
-      } catch (error) {
-        console.error("Error calculating fit:", error);
-        setTeamFitScore(null);
-      } finally {
-        setIsCalculatingFit(false);
-      }
-    }, 300);
-
-    // Cleanup timeout on unmount
-    return () => {
-      if (fitCalculationTimeoutRef.current) {
-        clearTimeout(fitCalculationTimeoutRef.current);
-      }
-    };
-  }, [
-    // Only depend on the actual assignment data, not the array reference
-    canvasState.assignments.map(a => `${a.roleId}:${a.playerId}`).join(','),
-    club?.tactic?._id,
-    currentSeason?._id
-  ]);
+  // Team fit = mean of the slots that were scored (what the engine can see).
+  const scoredFits = canvasState.assignments
+    .map((a) => fitBySlot.get(`${a.roleId}:${a.playerId}`))
+    .filter((f): f is number => typeof f === "number");
+  const teamFitScore =
+    scoredFits.length > 0 ? scoredFits.reduce((a, b) => a + b, 0) / scoredFits.length : null;
+  const isCalculatingFit = canEvaluate && fitResult === undefined;
 
   // Handle drag start
   const handleDragStart = (event: DragStartEvent) => {
@@ -154,8 +158,7 @@ export default function ClubPage({ params }: ClubPageProps) {
 
     if (roleId) {
       // Find player in either squad or market
-      // Squad players have structure: profile & { player }
-      // Market players have structure: { player, profile, fitScore }
+      // Both are season-stats rows joined with their player
       const squadPlayer = canvasState.squad?.find((p) => p.playerId === playerId);
       const marketPlayer = canvasState.marketPlayers?.find((p) => p.player._id === playerId);
       
@@ -163,7 +166,7 @@ export default function ClubPage({ params }: ClubPageProps) {
         canvasState.assignPlayer({
           roleId,
           playerId: squadPlayer.player._id,
-          profileId: squadPlayer._id,
+          rowId: squadPlayer._id,
           playerName: squadPlayer.player.name,
           position: squadPlayer.player.positions[0],
           fitScore: 0.5, // Initial value, will be updated by fit calculation
@@ -172,7 +175,7 @@ export default function ClubPage({ params }: ClubPageProps) {
         canvasState.assignPlayer({
           roleId,
           playerId: marketPlayer.player._id,
-          profileId: marketPlayer.profile._id,
+          rowId: marketPlayer.profile._id,
           playerName: marketPlayer.player.name,
           position: marketPlayer.player.positions[0],
           fitScore: 0.5, // Initial value, will be updated by fit calculation
@@ -209,8 +212,9 @@ export default function ClubPage({ params }: ClubPageProps) {
     );
   }
 
-  // Error state - no tactic
-  if (!club.tactic) {
+  // Clubs without an old-style tactic can still have a real observed shape,
+  // so only block when there is nothing at all to show.
+  if (!club.tactic && !observedShape) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-[#0a0a0a]">
         <div className="text-center max-w-md">
@@ -252,7 +256,9 @@ export default function ClubPage({ params }: ClubPageProps) {
               <div className="flex items-center gap-3">
                 <h1 className="text-lg font-bold text-white">{club.name}</h1>
                 <span className="text-[#666666]">•</span>
-                <span className="text-[#b3b3b3] text-sm tech-text">{club.tactic.formation}</span>
+                <span className="text-[#b3b3b3] text-sm tech-text">
+                  {observedShape?.formation ?? club.tactic?.formation ?? "No formation"}
+                </span>
                 <span className="text-[#666666]">•</span>
                 <span className="text-[#b3b3b3] text-sm tech-text">{currentSeason.year}</span>
               </div>
@@ -260,6 +266,18 @@ export default function ClubPage({ params }: ClubPageProps) {
             
             {/* Stats Badges */}
             <div className="flex gap-2">
+              {/* Observed-shape confidence */}
+              {observedShape && (
+                <div
+                  className="bg-[#0f0f0f] rounded-sm px-2 py-1 border border-[#00d9ff]/20 flex items-center gap-1 hud-indicator"
+                  title={`This shape was the team's most common setup in ${observedShape.games} of ${observedShape.gamesTotal} games with passing-network data.`}
+                >
+                  <p className="text-xs text-[#666666]">Shape</p>
+                  <p className="text-sm font-bold text-[#00d9ff] tech-text">
+                    {Math.round(observedShape.confidence * 100)}%
+                  </p>
+                </div>
+              )}
               {/* Squad Size */}
               <div className="bg-[#0f0f0f] rounded-sm px-2 py-1 border border-[#00d9ff]/20 flex items-center gap-1 hud-indicator">
                 <p className="text-xs text-[#666666]">Squad</p>
@@ -339,19 +357,59 @@ export default function ClubPage({ params }: ClubPageProps) {
             minWidth: 300,
             header: (
               <div className="flex items-center justify-between w-full">
-                <h2 className="text-base font-semibold text-white">Starting XI</h2>
+                {/* Tab switcher: real observed shape vs. the drag-and-drop canvas */}
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => setPickedTab("observed")}
+                    disabled={!observedShape}
+                    className={`px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-sm transition border ${
+                      centerTab === "observed"
+                        ? "bg-[#00d9ff]/15 text-[#00d9ff] border-[#00d9ff]/50"
+                        : "text-[#b3b3b3] border-transparent hover:text-white hover:border-[#00d9ff]/30"
+                    } ${!observedShape ? "opacity-40 cursor-not-allowed" : ""}`}
+                  >
+                    Observed Shape
+                  </button>
+                  <button
+                    onClick={() => setPickedTab("canvas")}
+                    disabled={!formation}
+                    className={`px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-sm transition border ${
+                      centerTab === "canvas"
+                        ? "bg-[#00d9ff]/15 text-[#00d9ff] border-[#00d9ff]/50"
+                        : "text-[#b3b3b3] border-transparent hover:text-white hover:border-[#00d9ff]/30"
+                    } ${!formation ? "opacity-40 cursor-not-allowed" : ""}`}
+                  >
+                    Starting XI
+                  </button>
+                </div>
                 <div className="flex items-center gap-3 text-xs">
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 rounded-full bg-green-500" />
-                    <span className="text-gray-300">
-                      {canvasState.assignments.length}/11 positions filled
-                    </span>
-                  </div>
+                  {centerTab === "canvas" && (
+                    <div className="flex items-center gap-2">
+                      <div className="h-2 w-2 rounded-full bg-green-500" />
+                      <span className="text-gray-300">
+                        {canvasState.assignments.length}/11 positions filled
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             ),
             headerIcon: <Layout size={18} className="text-white" />,
             content: (
+              centerTab === "observed" && observedShape ? (
+                <div className="flex flex-col p-3 overflow-hidden min-h-0 h-full">
+                  <div className="bg-[#0a0a0a] rounded-sm p-3 border border-[#00d9ff]/20 flex-1 flex flex-col min-h-0 grid-pattern">
+                    <ObservedShapePanel shape={observedShape} />
+                  </div>
+                  <p className="mt-2 text-[11px] leading-relaxed text-[#666666]">
+                    Observed in {observedShape.games} of {observedShape.gamesTotal}{" "}
+                    {currentSeason.year} games with passing-network data, from markstats.
+                    Positions are average locations <span className="text-[#b3b3b3]">in possession</span>,
+                    so full-backs push up level with the midfield. This is what the team
+                    actually did, not a preset template.
+                  </p>
+                </div>
+              ) : (
               <div className="flex flex-col p-3 overflow-hidden min-h-0 h-full">
                 {/* TACTICAL FORMATION */}
                 <div className="bg-[#0a0a0a] rounded-sm p-3 border border-[#00d9ff]/20 flex-1 flex flex-col min-h-0 grid-pattern">
@@ -359,7 +417,12 @@ export default function ClubPage({ params }: ClubPageProps) {
                     <div className="flex-1 flex items-center justify-center min-h-0 overflow-hidden relative">
                       <ZoomablePitch>
                         <FormationPitch>
-                          {/* Goalkeeper slot - always present in goal */}
+                          {/* Goalkeeper slot. The old templates omit the keeper
+                              (they list 10 outfield roles), so add one here.
+                              The observed shape already includes a real `gk`
+                              slot, so don't draw a second one on top of it. */}
+                          {!formation.positions.some((p) => p.roleId === "gk") && (
+                            <>
                           <RoleSlot
                             key="gk"
                             roleId="gk"
@@ -369,7 +432,7 @@ export default function ClubPage({ params }: ClubPageProps) {
                             isEmpty={canvasState.isRoleEmpty("gk")}
                             isHighlighted={canvasState.highlightedRoleId === "gk"}
                           />
-                          
+
                           {/* Goalkeeper player node if assigned */}
                           {(() => {
                             const gkAssignment = canvasState.getPlayerForRole("gk");
@@ -381,7 +444,7 @@ export default function ClubPage({ params }: ClubPageProps) {
                                   playerName={gkAssignment.playerName}
                                   position={gkAssignment.position}
                                   roleLabel="GK"
-                                  fitScore={gkAssignment.fitScore}
+                                  fitScore={fitBySlot.get(`gk:${gkAssignment.playerId}`) ?? 0.5}
                                   x={0.5}
                                   y={0.92}
                                   isSelected={canvasState.selectedPlayerId === gkAssignment.playerId}
@@ -390,12 +453,13 @@ export default function ClubPage({ params }: ClubPageProps) {
                             }
                             return null;
                           })()}
+                            </>
+                          )}
                           
                           {/* Render role slots */}
                           {formation.positions.map((pos) => {
-                            const assignment = canvasState.getPlayerForRole(pos.roleId);
                             const isEmpty = canvasState.isRoleEmpty(pos.roleId);
-                            
+
                             return (
                               <RoleSlot
                                 key={pos.roleId}
@@ -424,7 +488,7 @@ export default function ClubPage({ params }: ClubPageProps) {
                                 playerName={assignment.playerName}
                                 position={assignment.position}
                                 roleLabel={rolePosition.label}
-                                fitScore={assignment.fitScore}
+                                fitScore={fitBySlot.get(`${assignment.roleId}:${assignment.playerId}`) ?? 0.5}
                                 x={rolePosition.x}
                                 y={rolePosition.y}
                                 isSelected={canvasState.selectedPlayerId === assignment.playerId}
@@ -441,6 +505,7 @@ export default function ClubPage({ params }: ClubPageProps) {
                   )}
                 </div>
               </div>
+              )
             ),
           }}
           rightPanel={{

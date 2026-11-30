@@ -36,6 +36,13 @@ export type Tendencies = Record<TendencyAxis, number>;
 
 export type PlayerIdentity = {
   positions: string[];
+  /**
+   * Positions this player has been OBSERVED playing (from lineups / pass
+   * networks), e.g. "CB" for a player seen at DC-L. When present these are
+   * merged into `positions` for the position prior: a source that only tags
+   * "DF" can't tell a centre-back from a full-back, but the lineup can.
+   */
+  observedPositions?: string[];
   foot: "L" | "R" | "B";
   heightCm?: number;
   formTrend?: number;

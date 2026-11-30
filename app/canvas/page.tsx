@@ -44,9 +44,8 @@ export default function CanvasPage() {
     
   const formation = tactic ? getFormationFromTactic(tactic.formation) : null;
   
-  // Get seasons for chat context
-  const seasons = useQuery(api.seasons.list, {});
-  const currentSeason = seasons?.[0];
+  // Latest season for chat context (not club-specific on this page)
+  const currentSeason = useQuery(api.seasons.latest, {});
   
   // Local tactical slider state (overrides tactic defaults)
   const [localSliders, setLocalSliders] = useState<{

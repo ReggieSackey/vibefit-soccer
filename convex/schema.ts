@@ -321,6 +321,51 @@ export default defineSchema({
     metrics: v.optional(v.record(v.string(), v.number())),
     source: v.string(),
     updatedAt: v.number(),
+    /**
+     * The team's actual most-used lineup, observed from its passing network
+     * (markstats `team_pass_network`). Optional: only present where the source
+     * publishes it. This is the evidence behind `primaryFormation` — the real
+     * position codes, where each player stood, and who played there.
+     */
+    observedShape: v.optional(
+      v.object({
+        /** Position codes as the source wrote them, e.g. "DMC-R". */
+        shape: v.array(v.string()),
+        formation: v.string(),
+        /** games / gamesTotal — how often the team actually used this shape. */
+        confidence: v.number(),
+        games: v.number(),
+        gamesTotal: v.number(),
+        slots: v.array(
+          v.object({
+            id: v.string(),
+            /** Engine role that evaluates this slot (see convex/algo/shape.ts). */
+            role: v.string(),
+            code: v.string(),
+            label: v.string(),
+            /** 0–1 pitch position: x toward opponent goal, y 0 = left touchline. */
+            x: v.number(),
+            y: v.number(),
+            /** Who played here most often, per the source (display name). */
+            player: v.optional(v.string()),
+            /**
+             * Warehouse player id when the source name resolves uniquely.
+             * Absent for ~30% of slots (mostly back-up keepers and squad
+             * players below the stats loader's minutes threshold) — the name
+             * is still shown; it just isn't linked.
+             */
+            playerId: v.optional(v.id("players")),
+            starts: v.optional(v.number()),
+            /** Share of the team's passing this slot takes part in (0–1). */
+            involvement: v.number(),
+          })
+        ),
+        /** Passing links between slots; `share` is a % of team passing. */
+        links: v.array(
+          v.object({ from: v.string(), to: v.string(), share: v.number() })
+        ),
+      })
+    ),
   })
     .index("by_team", ["teamId"])
     .index("by_season", ["seasonId"])

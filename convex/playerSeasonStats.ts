@@ -86,6 +86,39 @@ export const getByPlayerSeason = query({
   },
 });
 
+/**
+ * A club's squad for a season, from the warehouse (`playerSeasonStats`).
+ *
+ * This is the modern replacement for `teams.getSquad`, which reads the legacy
+ * `profiles` table. Each row is the player's season stats joined with the
+ * player, so callers get identity (name, positions) and form (minutes, per90)
+ * together.
+ */
+export const getSquad = query({
+  args: {
+    teamId: v.id("teams"),
+    seasonId: v.id("seasons"),
+  },
+  handler: async (ctx, { teamId, seasonId }) => {
+    const rows = await ctx.db
+      .query("playerSeasonStats")
+      .withIndex("by_team_season", (q) =>
+        q.eq("teamId", teamId).eq("seasonId", seasonId)
+      )
+      .collect();
+
+    // Most minutes first: a squad list reads best with the regulars on top.
+    rows.sort((a, b) => (b.totals?.minutes ?? 0) - (a.totals?.minutes ?? 0));
+
+    return await Promise.all(
+      rows.map(async (row) => ({
+        ...row,
+        player: await ctx.db.get(row.playerId),
+      }))
+    );
+  },
+});
+
 export const summarizeWarehouse = query({
   args: {},
   handler: async (ctx) => {

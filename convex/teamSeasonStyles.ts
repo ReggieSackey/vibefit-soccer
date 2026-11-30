@@ -54,3 +54,13 @@ export const getByTeamSeason = query({
       .unique();
   },
 });
+
+/** All style rows for a season (with their observed shapes, where present). */
+export const listForSeason = query({
+  args: { seasonId: v.id("seasons") },
+  handler: async (ctx, args) =>
+    await ctx.db
+      .query("teamSeasonStyles")
+      .withIndex("by_season", (q) => q.eq("seasonId", args.seasonId))
+      .collect(),
+});

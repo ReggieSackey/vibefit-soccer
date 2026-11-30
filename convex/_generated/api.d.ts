@@ -18,6 +18,7 @@ import type * as algo_form from "../algo/form.js";
 import type * as algo_physical from "../algo/physical.js";
 import type * as algo_roles from "../algo/roles.js";
 import type * as algo_selfTest from "../algo/selfTest.js";
+import type * as algo_shape from "../algo/shape.js";
 import type * as algo_stats from "../algo/stats.js";
 import type * as algo_tendencies from "../algo/tendencies.js";
 import type * as algo_types from "../algo/types.js";
@@ -103,6 +104,7 @@ declare const fullApi: ApiFromModules<{
   "algo/physical": typeof algo_physical;
   "algo/roles": typeof algo_roles;
   "algo/selfTest": typeof algo_selfTest;
+  "algo/shape": typeof algo_shape;
   "algo/stats": typeof algo_stats;
   "algo/tendencies": typeof algo_tendencies;
   "algo/types": typeof algo_types;

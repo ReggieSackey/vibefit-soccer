@@ -17,17 +17,28 @@
 
 import { internalAction, internalMutation, internalQuery } from "../_generated/server";
 import type { MutationCtx } from "../_generated/server";
-import { v } from "convex/values";
+import { v, type Infer } from "convex/values";
 import { api, internal } from "../_generated/api";
 import type { Id } from "../_generated/dataModel";
 import {
+  MARKSTATS_COMPETITION,
   MARKSTATS_LEAGUES,
   markstatsUrl,
   normalizePlayerName,
   parseMatchPlayers,
   parsePlPerfCsv,
 } from "../lib/markstats";
-import { buildSyncPlan, type SyncPlan } from "../lib/markstatsSync";
+import {
+  buildSyncPlan,
+  resolveTeam,
+  seasonKeyToYear,
+  surnameInitialKey,
+  type PlayerSnapshot,
+  type SyncPlan,
+  type TeamSnapshot,
+} from "../lib/markstatsSync";
+import { inferStyleFromFormations } from "../algo/clubStyle";
+import { shapeFromPassNetwork, systemFromShape } from "../algo/shape";
 
 type LeagueKey = keyof typeof MARKSTATS_LEAGUES;
 
@@ -46,18 +57,38 @@ async function fetchText(url: string): Promise<string> {
   return await res.text();
 }
 
+/**
+ * markstats serves its SPA for ANY unknown path — a missing data file comes
+ * back as HTTP 200 with the HTML page, not a 404. Parsing that as JSON gives a
+ * confusing syntax error, so detect it and report "missing" instead.
+ *
+ * Returns null when the file doesn't exist for this league-season (expected:
+ * pass networks and match logs are only published for the current season).
+ */
+export async function fetchJsonOrNone(url: string): Promise<unknown | null> {
+  const text = await fetchText(url);
+  // A real file starts with `{` or `[`; the SPA fallback starts with `<!DOCTYPE`.
+  const head = text.trimStart().slice(0, 5).toLowerCase();
+  if (!text.trim() || head.startsWith("<!doc") || head.startsWith("<html")) {
+    return null;
+  }
+  return JSON.parse(text);
+}
+
 /** Fetch + parse one league-season. Exported so backfills can reuse it. */
 export async function fetchLeagueSeason(leagueKey: LeagueKey, season: string) {
   const league = MARKSTATS_LEAGUES[leagueKey];
+  // match_players gives appearance counts for seasons where pl_perf omits
+  // Minutes. It isn't published for older seasons — that's a legitimate
+  // "missing", handled by the planner, so fetch it as optional.
   const [csv, matchPlayersJson] = await Promise.all([
     fetchText(markstatsUrl("pl_perf", league, season)),
-    // match_players gives appearance counts for seasons where pl_perf omits Minutes.
-    fetchText(markstatsUrl("match_players", league, season)).catch(() => "null"),
+    fetchJsonOrNone(markstatsUrl("match_players", league, season)),
   ]);
   return {
     rows: parsePlPerfCsv(csv),
     matchPlayers:
-      matchPlayersJson === "null" ? undefined : parseMatchPlayers(JSON.parse(matchPlayersJson)),
+      matchPlayersJson === null ? undefined : parseMatchPlayers(matchPlayersJson),
   };
 }
 
@@ -389,6 +420,374 @@ export const loadLeagueSeason = internalAction({
         createdTeams: ids.createdTeams,
         models,
       },
+    };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// Observed shapes (formations) from team_pass_network
+//
+// Only published for the CURRENT season (markstats has no historical pass
+// networks), so this is a separate entry point from loadLeagueSeason. Where a
+// shape exists it becomes the team's system: real slots at real coordinates,
+// demands weighted by each slot's share of team passing.
+// ---------------------------------------------------------------------------
+
+/** One team's observed shape + the system built from it, action → mutation. */
+const roleDemand = v.record(v.string(), v.number());
+
+const shapeDoc = v.object({
+  teamName: v.string(),
+  teamId: v.union(v.id("teams"), v.null()),
+  formation: v.string(),
+  confidence: v.number(),
+  games: v.number(),
+  gamesTotal: v.number(),
+  shape: v.array(v.string()),
+  slots: v.array(
+    v.object({
+      id: v.string(),
+      role: v.string(),
+      code: v.string(),
+      label: v.string(),
+      x: v.number(),
+      y: v.number(),
+      player: v.optional(v.string()),
+      playerId: v.optional(v.id("players")),
+      starts: v.optional(v.number()),
+      involvement: v.number(),
+    })
+  ),
+  links: v.array(v.object({ from: v.string(), to: v.string(), share: v.number() })),
+  /** System built in the action so the mutation only writes. */
+  system: v.object({
+    roleMeta: v.array(
+      v.object({
+        id: v.string(),
+        position: v.string(),
+        label: v.string(),
+        defaultX: v.number(),
+        defaultY: v.number(),
+      })
+    ),
+    roleDemands: v.record(v.string(), roleDemand),
+  }),
+  style: v.record(v.string(), v.number()),
+});
+
+type ShapeDoc = Infer<typeof shapeDoc>;
+
+/** Raw markstats pass-network file: { team: { shape, games, games_total, nodes, edges } }. */
+type PassNetworkFile = Record<
+  string,
+  {
+    shape: string[];
+    games: number;
+    games_total?: number;
+    nodes: Array<{ role: string; x: number; y: number; player?: string; starts?: number }>;
+    edges?: Array<{ a: string; b: string; share: number }>;
+  }
+>;
+
+function parsePassNetwork(json: unknown): PassNetworkFile {
+  if (!json || typeof json !== "object" || Array.isArray(json)) {
+    throw new Error("markstats: team_pass_network is not an object");
+  }
+  return json as PassNetworkFile;
+}
+
+/**
+ * Fetch the league's pass networks and turn each team into a ShapeDoc: the
+ * observed slots plus the system built from them. Pure given `teams`.
+ *
+ * Slot players are matched to warehouse players by the same rules the stats
+ * loader uses (exact normalized name, then surname + initial, both requiring
+ * uniqueness). ~30% don't resolve — mostly back-up keepers and squad players
+ * below the stats loader's minutes threshold — and those keep only their
+ * display name. Nothing is created here: making players is the stats loader's
+ * job, and a formation is not evidence that a player has a usable model.
+ */
+async function fetchLeagueShapes(
+  leagueKey: LeagueKey,
+  season: string,
+  teams: TeamSnapshot<Id<"teams">>[],
+  players: PlayerSnapshot<Id<"players">>[]
+): Promise<{ available: boolean; shapes: ShapeDoc[]; skipped: string[] }> {
+  const league = MARKSTATS_LEAGUES[leagueKey];
+  const json = await fetchJsonOrNone(markstatsUrl("team_pass_network", league, season));
+  if (json === null) return { available: false, shapes: [], skipped: [] };
+
+  const resolvePlayer = playerResolver(players);
+  const data = parsePassNetwork(json);
+  const shapes: ShapeDoc[] = [];
+  const skipped: string[] = [];
+
+  for (const [teamName, entry] of Object.entries(data)) {
+    const r = shapeFromPassNetwork({
+      shape: entry.shape,
+      games: entry.games,
+      gamesTotal: entry.games_total ?? entry.games,
+      nodes: entry.nodes,
+      edges: entry.edges,
+    });
+    // A lineup we can't fully read is not a lineup. Skip it rather than store
+    // a half-mapped shape; the team keeps whatever system it already has.
+    if (r.slots.length < 8 || r.unmapped.length > 0) {
+      skipped.push(teamName);
+      continue;
+    }
+
+    // Style comes from the observed formation (no coach-name priors).
+    const style = inferStyleFromFormations({ [r.formation]: 1 }, r.formation);
+    const { teamId } = resolveTeam(teamName, teams);
+    shapes.push({
+      teamName,
+      teamId,
+      formation: r.formation,
+      confidence: r.confidence,
+      games: r.games,
+      gamesTotal: r.gamesTotal,
+      shape: entry.shape,
+      slots: r.slots.map((sl) => ({
+        ...sl,
+        // The source occasionally omits a name; keep the slot, drop the link.
+        player: sl.player ?? undefined,
+        playerId: sl.player ? resolvePlayer(sl.player) : undefined,
+      })),
+      links: r.links,
+      system: systemFromShape(r, style),
+      style: {
+        press: style.press,
+        directness: style.directness,
+        width: style.width,
+        restDefenseRisk: style.restDefenseRisk,
+      },
+    });
+  }
+  return { available: true, shapes, skipped };
+}
+
+/**
+ * Name → warehouse player id, with the stats loader's two-pass rule: exact
+ * normalized name, then "surname + first initial", each only when unique.
+ * Ambiguity is treated as no match — never attach a slot to a guessed player.
+ */
+function playerResolver(players: PlayerSnapshot<Id<"players">>[]) {
+  const byName = new Map<string, Id<"players">[]>();
+  const bySurnameInitial = new Map<string, Id<"players">[]>();
+  for (const p of players) {
+    const k = normalizePlayerName(p.name);
+    byName.set(k, [...(byName.get(k) ?? []), p._id]);
+    const s = surnameInitialKey(p.name);
+    if (s) bySurnameInitial.set(s, [...(bySurnameInitial.get(s) ?? []), p._id]);
+  }
+  return (name: string): Id<"players"> | undefined => {
+    const exact = byName.get(normalizePlayerName(name)) ?? [];
+    if (exact.length === 1) return exact[0];
+    if (exact.length > 1) return undefined; // two players share the name
+    const s = surnameInitialKey(name);
+    const loose = s ? (bySurnameInitial.get(s) ?? []) : [];
+    return loose.length === 1 ? loose[0] : undefined;
+  };
+}
+
+/** Preview: fetch + map every team's shape, write nothing. */
+export const previewLeagueShapes = internalAction({
+  args: { leagueKey: v.string(), season: v.string() },
+  handler: async (ctx, args) => {
+    const leagueKey = assertLeagueKey(args.leagueKey);
+    const [teams, players] = await Promise.all([
+      ctx.runQuery(internal.ingest.markstats.listTeamIdentities, {}),
+      ctx.runQuery(internal.ingest.markstats.listPlayerIdentities, {}),
+    ]);
+    const { available, shapes, skipped } = await fetchLeagueShapes(leagueKey, args.season, teams, players);
+    const slots = shapes.flatMap((s) => s.slots);
+    return {
+      available,
+      competition: MARKSTATS_COMPETITION[leagueKey],
+      seasonYear: seasonKeyToYear(args.season),
+      skipped,
+      slotPlayers: {
+        total: slots.length,
+        linked: slots.filter((s) => s.playerId).length,
+        named: slots.filter((s) => s.player).length,
+      },
+      teams: shapes.map((s) => ({
+        team: s.teamName,
+        inWarehouse: s.teamId !== null,
+        formation: s.formation,
+        confidence: s.confidence,
+        games: `${s.games}/${s.gamesTotal}`,
+        slots: s.slots
+          .map((sl) => `${sl.code}:${sl.player ?? "?"}${sl.playerId ? "" : "*"}`)
+          .join(" "),
+      })),
+    };
+  },
+});
+
+/**
+ * Write one chunk of shapes. Per team: upsert teamSeasonStyles.observedShape
+ * (creating the style row if needed) and upsert the systems row from it.
+ * The system was built in the action, so this only writes.
+ */
+export const applyShapes = internalMutation({
+  args: {
+    seasonId: v.id("seasons"),
+    competition: v.string(),
+    shapes: v.array(shapeDoc),
+  },
+  handler: async (ctx, args): Promise<{ written: number; createdTeams: number }> => {
+    let written = 0;
+    let createdTeams = 0;
+    const now = Date.now();
+
+    for (const s of args.shapes) {
+      let teamId = s.teamId;
+      if (teamId === null) {
+        // Should have been created by ensureIdentities; create defensively so
+        // one missed team can't fail the chunk.
+        teamId = await ctx.db.insert("teams", {
+          name: s.teamName,
+          league: args.competition,
+          country: "",
+          external: [{ source: "markstats", externalId: s.teamName }],
+        });
+        createdTeams++;
+      }
+
+      const observedShape = {
+        shape: s.shape,
+        formation: s.formation,
+        confidence: s.confidence,
+        games: s.games,
+        gamesTotal: s.gamesTotal,
+        slots: s.slots,
+        links: s.links,
+      };
+
+      const styleRow = await ctx.db
+        .query("teamSeasonStyles")
+        .withIndex("by_team_season", (q) => q.eq("teamId", teamId).eq("seasonId", args.seasonId))
+        .unique();
+
+      if (styleRow) {
+        // The observed shape is evidence; it outranks a scraped formation label.
+        await ctx.db.patch(styleRow._id, {
+          primaryFormation: s.formation,
+          observedShape,
+          source: styleRow.source.includes("markstats")
+            ? styleRow.source
+            : `${styleRow.source}+markstats`,
+          updatedAt: now,
+        });
+      } else {
+        await ctx.db.insert("teamSeasonStyles", {
+          teamId,
+          seasonId: args.seasonId,
+          primaryFormation: s.formation,
+          formationFreq: { [s.formation]: s.confidence },
+          style: s.style,
+          source: "markstats",
+          updatedAt: now,
+          observedShape,
+        });
+      }
+
+      const existingSystem = await ctx.db
+        .query("systems")
+        .withIndex("by_team_season", (q) => q.eq("teamId", teamId).eq("seasonId", args.seasonId))
+        .take(1);
+      const systemDoc = {
+        teamId,
+        seasonId: args.seasonId,
+        managerId: styleRow?.managerId,
+        name: `${s.formation} · observed shape (${s.games}/${s.gamesTotal} games)`,
+        formation: s.formation,
+        style: s.style,
+        roleDemands: s.system.roleDemands,
+        roleMeta: s.system.roleMeta,
+        legacyTacticId: existingSystem[0]?.legacyTacticId,
+        computedAt: now,
+      };
+      if (existingSystem[0]) await ctx.db.patch(existingSystem[0]._id, systemDoc);
+      else await ctx.db.insert("systems", systemDoc);
+      written++;
+    }
+    return { written, createdTeams };
+  },
+});
+
+/** Teams per mutation. Each is a handful of reads and two writes. */
+const SHAPES_PER_CHUNK = 10;
+
+export type LoadShapesResult = {
+  available: boolean;
+  seasonId?: Id<"seasons">;
+  teams?: number;
+  skipped?: string[];
+  written?: number;
+  createdTeams?: number;
+};
+
+/**
+ * Load observed shapes for a league-season:
+ *
+ *   npx convex run ingest/markstats:previewLeagueShapes '{"leagueKey":"england","season":"2026-2027"}'
+ *   npx convex run ingest/markstats:loadShapes '{"leagueKey":"england","season":"2026-2027"}'
+ */
+export const loadShapes = internalAction({
+  args: { leagueKey: v.string(), season: v.string() },
+  handler: async (ctx, args): Promise<LoadShapesResult> => {
+    const leagueKey = assertLeagueKey(args.leagueKey);
+    const competition = MARKSTATS_COMPETITION[leagueKey];
+    const seasonYear = seasonKeyToYear(args.season);
+
+    const [teams, players] = await Promise.all([
+      ctx.runQuery(internal.ingest.markstats.listTeamIdentities, {}),
+      ctx.runQuery(internal.ingest.markstats.listPlayerIdentities, {}),
+    ]);
+    const { available, shapes, skipped } = await fetchLeagueShapes(leagueKey, args.season, teams, players);
+    if (!available) return { available: false, skipped };
+
+    // Ensure the season + any teams not yet in the warehouse.
+    const ids = await ctx.runMutation(internal.ingest.markstats.ensureIdentities, {
+      competition,
+      seasonYear,
+      createPlayers: [],
+      createTeams: shapes
+        .filter((s) => s.teamId === null)
+        .map((s) => ({ name: s.teamName, league: competition })),
+    });
+
+    // Re-resolve so teams created just now carry their id into the write.
+    const resolved = await ctx.runQuery(internal.ingest.markstats.listTeamIdentities, {});
+    const withIds = shapes.map((s) => ({
+      ...s,
+      teamId: s.teamId ?? resolveTeam(s.teamName, resolved).teamId,
+    }));
+
+    let written = 0;
+    let createdTeams = 0;
+    for (let i = 0; i < withIds.length; i += SHAPES_PER_CHUNK) {
+      const r = await ctx.runMutation(internal.ingest.markstats.applyShapes, {
+        seasonId: ids.seasonId,
+        competition,
+        shapes: withIds.slice(i, i + SHAPES_PER_CHUNK),
+      });
+      written += r.written;
+      createdTeams += r.createdTeams;
+    }
+    // Teams are normally created by ensureIdentities above; applyShapes only
+    // creates one defensively. Report the real total: how many of the league's
+    // teams had no warehouse row before this run.
+    return {
+      available: true,
+      seasonId: ids.seasonId,
+      teams: withIds.length,
+      skipped,
+      written,
+      createdTeams: shapes.filter((s) => s.teamId === null).length + createdTeams,
     };
   },
 });

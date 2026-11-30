@@ -17,7 +17,12 @@ import type {
 } from "./types";
 
 function positionPrior(player: PlayerIdentity, roleId: RoleId): number {
-  const listed = player.positions.map((p) => p.toUpperCase());
+  // Observed positions count alongside listed ones. A coarse source tag
+  // ("DF") stays, but the lineup adds the specific code ("CB") that the
+  // per-role rules below actually key on.
+  const listed = [...player.positions, ...(player.observedPositions ?? [])].map((p) =>
+    p.toUpperCase()
+  );
   const natural = ROLE_TEMPLATES[roleId]?.naturalPositions.map((p) =>
     p.toUpperCase()
   ) ?? [];

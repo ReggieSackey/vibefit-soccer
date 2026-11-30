@@ -64,6 +64,31 @@ const TEAM_ALIASES: Record<string, string> = {
   newcastle: "Newcastle Utd",
   leeds: "Leeds United",
   "nottingham forest": "Nott'ham Forest",
+  // The pass-network file abbreviates differently from pl_perf's Team column.
+  // Values are the names the warehouse ACTUALLY stores (several are FBref's
+  // own quirks: "RBL", "Parma Calcio 1913", "Borussia M.Gladbach").
+  // (Keys are normalized: lower-case, no periods, single spaces.)
+  "c palace": "Crystal Palace",
+  "nottm forest": "Nott'ham Forest",
+  spurs: "Tottenham",
+  athletic: "Athletic Club",
+  alaves: "Deportivo Alaves",
+  betis: "Real Betis",
+  real: "Real Madrid",
+  sociedad: "Real Sociedad",
+  celta: "Celta Vigo",
+  rayo: "Rayo Vallecano",
+  dortmund: "Borussia Dortmund",
+  eintracht: "Eintracht Frankfurt",
+  gladbach: "Borussia M.Gladbach",
+  koln: "FC Koln",
+  leipzig: "RBL",
+  union: "Union Berlin",
+  milan: "AC Milan",
+  parma: "Parma Calcio 1913",
+  // Deliberately NOT aliased: "Deportivo" (Deportivo La Coruña) is a different
+  // club from the warehouse's "Deportivo Alaves", which the file calls "Alaves".
+  // "Alaves" itself resolves exactly; "Deportivo" is left to be created.
 };
 
 // ---------------------------------------------------------------------------
