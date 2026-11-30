@@ -1,0 +1,427 @@
+{
+  "season": "2026-2027",
+  "competition": "Premier League",
+  "players": [
+    {
+      "name": "Senne Lammens",
+      "fbrefId": "8e6d2fcd",
+      "positions": [
+        "GK"
+      ],
+      "minutes": 900,
+      "appearances": 10,
+      "goals": 0,
+      "assists": 0,
+      "shots": 0,
+      "shots_on_target": 0,
+      "crosses": 0,
+      "interceptions": 0,
+      "tackles_won": 0,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "fbrefId": "6afaebf2",
+      "positions": [
+        "MF",
+        "FW"
+      ],
+      "minutes": 892,
+      "appearances": 10,
+      "goals": 4,
+      "assists": 0,
+      "shots": 30,
+      "shots_on_target": 13,
+      "crosses": 30,
+      "interceptions": 6,
+      "tackles_won": 4,
+      "aerials_won": 0,
+      "goals_per90": 0.4,
+      "assists_per90": 0
+    },
+    {
+      "name": "Harry Maguire",
+      "fbrefId": "d8931174",
+      "positions": [
+        "DF"
+      ],
+      "minutes": 855,
+      "appearances": 10,
+      "goals": 0,
+      "assists": 0,
+      "shots": 9,
+      "shots_on_target": 2,
+      "crosses": 4,
+      "interceptions": 17,
+      "tackles_won": 5,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Bruno Fernandes",
+      "fbrefId": "507c7bdf",
+      "positions": [
+        "MF"
+      ],
+      "minutes": 810,
+      "appearances": 9,
+      "goals": 4,
+      "assists": 2,
+      "shots": 31,
+      "shots_on_target": 7,
+      "crosses": 64,
+      "interceptions": 2,
+      "tackles_won": 7,
+      "aerials_won": 0,
+      "goals_per90": 0.44,
+      "assists_per90": 0.22
+    },
+    {
+      "name": "Youri Tielemans",
+      "fbrefId": "56f7a928",
+      "positions": [
+        "MF"
+      ],
+      "minutes": 653,
+      "appearances": 9,
+      "goals": 1,
+      "assists": 1,
+      "shots": 11,
+      "shots_on_target": 4,
+      "crosses": 9,
+      "interceptions": 9,
+      "tackles_won": 8,
+      "aerials_won": 0,
+      "goals_per90": 0.14,
+      "assists_per90": 0.14
+    },
+    {
+      "name": "Diogo Dalot",
+      "fbrefId": "d9565625",
+      "positions": [
+        "DF"
+      ],
+      "minutes": 714,
+      "appearances": 10,
+      "goals": 0,
+      "assists": 0,
+      "shots": 10,
+      "shots_on_target": 1,
+      "crosses": 21,
+      "interceptions": 14,
+      "tackles_won": 14,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Matheus Cunha",
+      "fbrefId": "dc62b55d",
+      "positions": [
+        "FW",
+        "MF"
+      ],
+      "minutes": 703,
+      "appearances": 10,
+      "goals": 1,
+      "assists": 2,
+      "shots": 21,
+      "shots_on_target": 8,
+      "crosses": 13,
+      "interceptions": 4,
+      "tackles_won": 13,
+      "aerials_won": 0,
+      "goals_per90": 0.13,
+      "assists_per90": 0.26
+    },
+    {
+      "name": "Lisandro Mart\u00ednez",
+      "fbrefId": "bac46a10",
+      "positions": [
+        "DF"
+      ],
+      "minutes": 583,
+      "appearances": 8,
+      "goals": 0,
+      "assists": 0,
+      "shots": 8,
+      "shots_on_target": 3,
+      "crosses": 1,
+      "interceptions": 6,
+      "tackles_won": 5,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "fbrefId": "c6220452",
+      "positions": [
+        "MF"
+      ],
+      "minutes": 568,
+      "appearances": 8,
+      "goals": 0,
+      "assists": 1,
+      "shots": 7,
+      "shots_on_target": 1,
+      "crosses": 2,
+      "interceptions": 10,
+      "tackles_won": 8,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0.16
+    },
+    {
+      "name": "Leny Yoro",
+      "fbrefId": "6763f716",
+      "positions": [
+        "DF"
+      ],
+      "minutes": 442,
+      "appearances": 7,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "shots_on_target": 0,
+      "crosses": 1,
+      "interceptions": 15,
+      "tackles_won": 7,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Luke Shaw",
+      "fbrefId": "9c94165b",
+      "positions": [
+        "DF"
+      ],
+      "minutes": 423,
+      "appearances": 5,
+      "goals": 0,
+      "assists": 1,
+      "shots": 2,
+      "shots_on_target": 0,
+      "crosses": 11,
+      "interceptions": 11,
+      "tackles_won": 5,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0.21
+    },
+    {
+      "name": "Amad Diallo",
+      "fbrefId": "9dc96f10",
+      "positions": [
+        "MF"
+      ],
+      "minutes": 366,
+      "appearances": 5,
+      "goals": 0,
+      "assists": 0,
+      "shots": 12,
+      "shots_on_target": 4,
+      "crosses": 2,
+      "interceptions": 2,
+      "tackles_won": 7,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Marcus Rashford",
+      "fbrefId": "a1d5bd30",
+      "positions": [
+        "MF"
+      ],
+      "minutes": 352,
+      "appearances": 6,
+      "goals": 0,
+      "assists": 0,
+      "shots": 13,
+      "shots_on_target": 4,
+      "crosses": 18,
+      "interceptions": 1,
+      "tackles_won": 1,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Andrey Santos",
+      "fbrefId": "dd745366",
+      "positions": [
+        "MF"
+      ],
+      "minutes": 329,
+      "appearances": 6,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "shots_on_target": 1,
+      "crosses": 0,
+      "interceptions": 5,
+      "tackles_won": 5,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Carlos Baleba",
+      "fbrefId": "a1390d2f",
+      "positions": [
+        "MF"
+      ],
+      "minutes": 233,
+      "appearances": 4,
+      "goals": 0,
+      "assists": 0,
+      "shots": 5,
+      "shots_on_target": 0,
+      "crosses": 0,
+      "interceptions": 8,
+      "tackles_won": 2,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Noussair Mazraoui",
+      "fbrefId": "b74277a0",
+      "positions": [
+        "DF"
+      ],
+      "minutes": 233,
+      "appearances": 5,
+      "goals": 0,
+      "assists": 1,
+      "shots": 2,
+      "shots_on_target": 0,
+      "crosses": 7,
+      "interceptions": 3,
+      "tackles_won": 3,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0.39
+    },
+    {
+      "name": "Ayden Heaven",
+      "fbrefId": "64e17fab",
+      "positions": [
+        "DF"
+      ],
+      "minutes": 225,
+      "appearances": 5,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "shots_on_target": 0,
+      "crosses": 0,
+      "interceptions": 3,
+      "tackles_won": 2,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Patrick Dorgu",
+      "fbrefId": "e6536124",
+      "positions": [
+        "MF",
+        "DF"
+      ],
+      "minutes": 199,
+      "appearances": 6,
+      "goals": 1,
+      "assists": 2,
+      "shots": 7,
+      "shots_on_target": 2,
+      "crosses": 9,
+      "interceptions": 1,
+      "tackles_won": 5,
+      "aerials_won": 0,
+      "goals_per90": 0.45,
+      "assists_per90": 0.9
+    },
+    {
+      "name": "Mason Mount",
+      "fbrefId": "9674002f",
+      "positions": [
+        "MF"
+      ],
+      "minutes": 168,
+      "appearances": 5,
+      "goals": 0,
+      "assists": 0,
+      "shots": 8,
+      "shots_on_target": 1,
+      "crosses": 8,
+      "interceptions": 2,
+      "tackles_won": 3,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    },
+    {
+      "name": "Joshua Zirkzee",
+      "fbrefId": "028e70b9",
+      "positions": [
+        "FW"
+      ],
+      "minutes": 95,
+      "appearances": 6,
+      "goals": 1,
+      "assists": 0,
+      "shots": 5,
+      "shots_on_target": 2,
+      "crosses": 1,
+      "interceptions": 0,
+      "tackles_won": 0,
+      "aerials_won": 0,
+      "goals_per90": 0.95,
+      "assists_per90": 0
+    },
+    {
+      "name": "Benjamin \u0160e\u0161ko",
+      "fbrefId": "3260690c",
+      "positions": [
+        "FW"
+      ],
+      "minutes": 80,
+      "appearances": 4,
+      "goals": 1,
+      "assists": 0,
+      "shots": 4,
+      "shots_on_target": 1,
+      "crosses": 1,
+      "interceptions": 0,
+      "tackles_won": 0,
+      "aerials_won": 0,
+      "goals_per90": 1.13,
+      "assists_per90": 0
+    },
+    {
+      "name": "Shea Lacey",
+      "fbrefId": "3160e952",
+      "positions": [
+        "FW"
+      ],
+      "minutes": 49,
+      "appearances": 3,
+      "goals": 0,
+      "assists": 0,
+      "shots": 2,
+      "shots_on_target": 0,
+      "crosses": 7,
+      "interceptions": 0,
+      "tackles_won": 0,
+      "aerials_won": 0,
+      "goals_per90": 0,
+      "assists_per90": 0
+    }
+  ]
+}

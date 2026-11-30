@@ -1,0 +1,162 @@
+{
+  "amad": {
+    "fbrefId": "9dc96f10",
+    "matchCount": 32,
+    "minutes": 2341,
+    "seasonOutputPer90": 1.4551,
+    "recentOutputPer90": 1.5436,
+    "formTrend": 0.101,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-04-27",
+      "2026-05-03",
+      "2026-05-09",
+      "2026-05-17",
+      "2026-05-24"
+    ]
+  },
+  "bruno": {
+    "fbrefId": "507c7bdf",
+    "matchCount": 35,
+    "minutes": 3063,
+    "seasonOutputPer90": 2.737,
+    "recentOutputPer90": 2.5757,
+    "formTrend": -0.106,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-04-27",
+      "2026-05-03",
+      "2026-05-09",
+      "2026-05-17",
+      "2026-05-24"
+    ]
+  },
+  "casemiro": {
+    "fbrefId": "4d224fe8",
+    "matchCount": 34,
+    "minutes": 2571,
+    "seasonOutputPer90": 1.8046,
+    "recentOutputPer90": 2.1989,
+    "formTrend": 0.375,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-04-13",
+      "2026-04-18",
+      "2026-04-27",
+      "2026-05-03",
+      "2026-05-17"
+    ]
+  },
+  "dalot": {
+    "fbrefId": "d9565625",
+    "matchCount": 34,
+    "minutes": 2614,
+    "seasonOutputPer90": 1.0604,
+    "recentOutputPer90": 0.6614,
+    "formTrend": -0.587,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-04-13",
+      "2026-04-18",
+      "2026-04-27",
+      "2026-05-03",
+      "2026-05-17"
+    ]
+  },
+  "dorgu": {
+    "fbrefId": "e6536124",
+    "matchCount": 26,
+    "minutes": 1449,
+    "seasonOutputPer90": 2.2453,
+    "recentOutputPer90": 3.9665,
+    "formTrend": 1.0,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-01-25",
+      "2026-05-03",
+      "2026-05-09",
+      "2026-05-17",
+      "2026-05-24"
+    ]
+  },
+  "gabriel": {
+    "fbrefId": "67ac5bb8",
+    "matchCount": 32,
+    "minutes": 2751,
+    "seasonOutputPer90": 0.8915,
+    "recentOutputPer90": 0.7111,
+    "formTrend": -0.303,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-04-25",
+      "2026-05-02",
+      "2026-05-10",
+      "2026-05-18",
+      "2026-05-24"
+    ]
+  },
+  "gyokeres": {
+    "fbrefId": "4d5a9185",
+    "matchCount": 36,
+    "minutes": 2224,
+    "seasonOutputPer90": 1.6814,
+    "recentOutputPer90": 2.7076,
+    "formTrend": 1.0,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-04-25",
+      "2026-05-02",
+      "2026-05-10",
+      "2026-05-18",
+      "2026-05-24"
+    ]
+  },
+  "mazraoui": {
+    "fbrefId": "b74277a0",
+    "matchCount": 20,
+    "minutes": 985,
+    "seasonOutputPer90": 0.7812,
+    "recentOutputPer90": 0.797,
+    "formTrend": 0.029,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-04-13",
+      "2026-04-18",
+      "2026-04-27",
+      "2026-05-09",
+      "2026-05-24"
+    ]
+  },
+  "mbeumo": {
+    "fbrefId": "6afaebf2",
+    "matchCount": 33,
+    "minutes": 2609,
+    "seasonOutputPer90": 2.0301,
+    "recentOutputPer90": 2.1429,
+    "formTrend": 0.097,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-04-27",
+      "2026-05-03",
+      "2026-05-09",
+      "2026-05-17",
+      "2026-05-24"
+    ]
+  },
+  "yoro": {
+    "fbrefId": "6763f716",
+    "matchCount": 32,
+    "minutes": 1740,
+    "seasonOutputPer90": 0.8069,
+    "recentOutputPer90": 1.4023,
+    "formTrend": 1.0,
+    "recentWindow": 5,
+    "last5Dates": [
+      "2026-03-20",
+      "2026-04-13",
+      "2026-04-27",
+      "2026-05-03",
+      "2026-05-24"
+    ]
+  }
+}

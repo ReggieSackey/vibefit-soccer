@@ -1,19 +1,21 @@
 /**
  * VibeFit Soccer - Database Schema
- * 
- * Defines all tables, indexes, and relationships for the VibeFit Soccer system.
- * 
- * Tables:
- * - players: Player identity and metadata
- * - seasons: Competition/year context
- * - profiles: Player performance data per season
- * - tactics: Manager tactical setups
- * - canvases: User workspaces for lineup building
- * - teams: Football clubs/teams (NEW)
+ *
+ * Legacy tables (players, profiles, tactics, canvases, …) stay for the live UI.
+ * Phase 0+ warehouse tables are the intentional contracts for algorithms:
+ *   playerSeasonStats → playerModels
+ *   teamSeasonStyles + managerTenures → systems / roleDemands
+ *   fitEvaluations → UI + LLM explainability
+ *   ingestJobs / ingestQueue / rateLimitState → polite FBRef backfill
  */
 
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+
+const externalId = v.object({
+  source: v.string(),
+  externalId: v.string(),
+});
 
 export default defineSchema({
   /**
@@ -23,18 +25,10 @@ export default defineSchema({
     name: v.string(), // e.g., "Ruben Amorim"
     nationality: v.optional(v.string()),
     dob: v.optional(v.string()),
-    external: v.optional(
-      v.array(
-        v.object({
-          source: v.string(),
-          externalId: v.string(),
-        })
-      )
-    ),
-  })
-    .searchIndex("search_name", {
-      searchField: "name",
-    }),
+    external: v.optional(v.array(externalId)),
+  }).searchIndex("search_name", {
+    searchField: "name",
+  }),
 
   /**
    * Players - Core player identity
@@ -47,16 +41,10 @@ export default defineSchema({
     foot: v.union(v.literal("L"), v.literal("R"), v.literal("B")),
     positions: v.array(v.string()), // ["CF", "LW", etc.]
     imageUrl: v.optional(v.string()), // Player image URL
-    external: v.array(
-      v.object({
-        source: v.string(), // e.g., "statsbomb", "football-data.org", "fbref"
-        externalId: v.string(),
-      })
-    ),
-  })
-    .searchIndex("search_name", {
-      searchField: "name",
-    }),
+    external: v.array(externalId),
+  }).searchIndex("search_name", {
+    searchField: "name",
+  }),
 
   /**
    * Seasons - Competition and year context
@@ -183,14 +171,7 @@ export default defineSchema({
     managerId: v.optional(v.id("managers")), // Link to managers table
     tacticId: v.optional(v.id("tactics")), // Current tactical system
     logoUrl: v.optional(v.string()), // Team badge/logo
-    external: v.optional(
-      v.array(
-        v.object({
-          source: v.string(),
-          externalId: v.string(),
-        })
-      )
-    ),
+    external: v.optional(v.array(externalId)),
   })
     .index("by_league", ["league"])
     .index("by_manager", ["managerId"])
@@ -213,4 +194,261 @@ export default defineSchema({
   })
     .index("by_club_season", ["clubId", "seasonId"])
     .index("by_updated", ["updatedAt"]),
+
+  // ---------------------------------------------------------------------------
+  // Phase 0+ warehouse (algorithm contracts)
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Typed player season stats — scrapers write here after normalizing keys.
+   * One row per player × season × team × competition.
+   */
+  playerSeasonStats: defineTable({
+    playerId: v.id("players"),
+    seasonId: v.id("seasons"),
+    teamId: v.optional(v.id("teams")),
+    competition: v.string(), // e.g. "Premier League"
+    seasonYear: v.string(), // e.g. "2025/2026" denormalized for queries
+    positions: v.optional(v.array(v.string())),
+    totals: v.object({
+      minutes: v.number(),
+      appearances: v.number(),
+      goals: v.number(),
+      assists: v.number(),
+    }),
+    /** Canonical per90 map — see convex/lib/canonicalStats.ts */
+    per90: v.record(v.string(), v.number()),
+    source: v.string(), // "fbref" | "migration" | ...
+    sourceExternalId: v.optional(v.string()),
+    legacyProfileId: v.optional(v.id("profiles")),
+    updatedAt: v.number(),
+  })
+    .index("by_player", ["playerId"])
+    .index("by_season", ["seasonId"])
+    .index("by_player_season", ["playerId", "seasonId"])
+    .index("by_team_season", ["teamId", "seasonId"])
+    .index("by_competition_year", ["competition", "seasonYear"]),
+
+  /**
+   * Computed player model (ability + tendencies). Algorithms write; UI reads.
+   */
+  playerModels: defineTable({
+    playerId: v.id("players"),
+    asOfSeasonId: v.id("seasons"),
+    ability: v.number(), // 0–1
+    tendencies: v.record(v.string(), v.number()), // axis → 0–1
+    confidence: v.number(), // 0–1
+    /** Recent form −1..+1 from match logs */
+    formTrend: v.optional(v.number()),
+    form: v.optional(
+      v.object({
+        seasonOutputPer90: v.number(),
+        recentOutputPer90: v.number(),
+        recentWindow: v.number(),
+        matchCount: v.number(),
+        computedAt: v.number(),
+      })
+    ),
+    roleAffinities: v.optional(v.record(v.string(), v.number())), // roleId → 0–1
+    seasonWeights: v.optional(
+      v.array(
+        v.object({
+          seasonId: v.id("seasons"),
+          weight: v.number(),
+          minutes: v.number(),
+        })
+      )
+    ),
+    evidence: v.optional(v.any()), // top contributing stats for explainability
+    computedAt: v.number(),
+  })
+    .index("by_player", ["playerId"])
+    .index("by_player_season", ["playerId", "asOfSeasonId"]),
+
+  /**
+   * Per-match rows for form (scraped by Convex FBRef jobs).
+   */
+  playerMatchLogs: defineTable({
+    playerId: v.id("players"),
+    seasonYear: v.string(), // e.g. "2025-2026"
+    competition: v.string(), // e.g. "Premier League"
+    matches: v.array(
+      v.object({
+        date: v.string(),
+        minutes: v.number(),
+        goals: v.number(),
+        assists: v.number(),
+        shots: v.number(),
+        shots_on_target: v.number(),
+        crosses: v.number(),
+        tackles_won: v.number(),
+        interceptions: v.number(),
+      })
+    ),
+    source: v.string(),
+    sourceExternalId: v.optional(v.string()),
+    updatedAt: v.number(),
+  })
+    .index("by_player", ["playerId"])
+    .index("by_player_season_comp", ["playerId", "seasonYear", "competition"]),
+
+  /**
+   * Manager tenure at a club (date window for linking team seasons).
+   */
+  managerTenures: defineTable({
+    managerId: v.id("managers"),
+    teamId: v.id("teams"),
+    startedAt: v.string(), // ISO date
+    endedAt: v.optional(v.string()), // null/omit = current
+    source: v.optional(v.string()),
+  })
+    .index("by_manager", ["managerId"])
+    .index("by_team", ["teamId"])
+    .index("by_manager_team", ["managerId", "teamId"]),
+
+  /**
+   * Team style + formation mix for a season (feeds coach DNA + current system).
+   */
+  teamSeasonStyles: defineTable({
+    teamId: v.id("teams"),
+    seasonId: v.id("seasons"),
+    managerId: v.optional(v.id("managers")),
+    primaryFormation: v.string(),
+    formationFreq: v.record(v.string(), v.number()), // formation → share 0–1
+    /** Style axes 0–1: press, directness, width, restDefenseRisk, … */
+    style: v.record(v.string(), v.number()),
+    /** Supporting raw team metrics (canonical where possible) */
+    metrics: v.optional(v.record(v.string(), v.number())),
+    source: v.string(),
+    updatedAt: v.number(),
+  })
+    .index("by_team", ["teamId"])
+    .index("by_season", ["seasonId"])
+    .index("by_team_season", ["teamId", "seasonId"])
+    .index("by_manager", ["managerId"]),
+
+  /**
+   * Derived tactical system for a club (current or historical snapshot).
+   */
+  systems: defineTable({
+    teamId: v.id("teams"),
+    seasonId: v.id("seasons"),
+    managerId: v.optional(v.id("managers")),
+    name: v.string(),
+    formation: v.string(),
+    style: v.record(v.string(), v.number()),
+    /** Role demand vectors: roleId → { statOrAxis → weight 0–1 } */
+    roleDemands: v.record(v.string(), v.record(v.string(), v.number())),
+    roleMeta: v.array(
+      v.object({
+        id: v.string(),
+        position: v.string(),
+        label: v.string(),
+        defaultX: v.number(),
+        defaultY: v.number(),
+      })
+    ),
+    legacyTacticId: v.optional(v.id("tactics")),
+    computedAt: v.number(),
+  })
+    .index("by_team", ["teamId"])
+    .index("by_team_season", ["teamId", "seasonId"])
+    .index("by_manager", ["managerId"]),
+
+  /**
+   * Cached fit evaluation for explainability + UI.
+   */
+  fitEvaluations: defineTable({
+    playerId: v.id("players"),
+    systemId: v.id("systems"),
+    roleId: v.string(),
+    seasonId: v.id("seasons"),
+    fit: v.number(),
+    ability: v.number(),
+    confidence: v.number(),
+    placementScore: v.number(),
+    matches: v.array(
+      v.object({
+        key: v.string(),
+        label: v.string(),
+        detail: v.string(),
+      })
+    ),
+    gaps: v.array(
+      v.object({
+        key: v.string(),
+        label: v.string(),
+        detail: v.string(),
+      })
+    ),
+    narrative: v.optional(v.string()),
+    computedAt: v.number(),
+  })
+    .index("by_player_system_role", ["playerId", "systemId", "roleId"])
+    .index("by_system", ["systemId"])
+    .index("by_player", ["playerId"]),
+
+  /**
+   * High-level ingest job (backfill season, refresh squad, coach tenure, …).
+   */
+  ingestJobs: defineTable({
+    kind: v.string(), // "pl_season_stats" | "player_career" | "team_styles" | ...
+    status: v.union(
+      v.literal("pending"),
+      v.literal("running"),
+      v.literal("completed"),
+      v.literal("failed"),
+      v.literal("cancelled")
+    ),
+    priority: v.number(), // lower = sooner
+    payload: v.any(),
+    totalTasks: v.number(),
+    completedTasks: v.number(),
+    failedTasks: v.number(),
+    error: v.optional(v.string()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_status", ["status"])
+    .index("by_status_priority", ["status", "priority"]),
+
+  /**
+   * Granular scrape/import tasks. Scheduler processes one-at-a-time with delays.
+   */
+  ingestQueue: defineTable({
+    jobId: v.id("ingestJobs"),
+    source: v.union(v.literal("fbref"), v.literal("football-data"), v.literal("internal")),
+    taskType: v.string(),
+    status: v.union(
+      v.literal("queued"),
+      v.literal("running"),
+      v.literal("done"),
+      v.literal("failed"),
+      v.literal("waiting")
+    ),
+    priority: v.number(),
+    payload: v.any(),
+    attempts: v.number(),
+    maxAttempts: v.number(),
+    runAfter: v.number(), // epoch ms
+    lastError: v.optional(v.string()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_status_runAfter", ["status", "runAfter"])
+    .index("by_job", ["jobId"])
+    .index("by_source_status", ["source", "status"]),
+
+  /**
+   * Per-source rate limit bookkeeping (FBRef ≈ 10 req/min).
+   */
+  rateLimitState: defineTable({
+    source: v.string(), // "fbref" | "football-data"
+    minIntervalMs: v.number(),
+    lastRequestAt: v.number(),
+    windowStartedAt: v.number(),
+    windowCount: v.number(),
+    blockedUntil: v.optional(v.number()),
+  }).index("by_source", ["source"]),
 });
+

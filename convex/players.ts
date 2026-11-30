@@ -134,6 +134,8 @@ export const update = mutation({
     id: v.id("players"),
     name: v.optional(v.string()),
     dob: v.optional(v.string()),
+    height: v.optional(v.string()),
+    weight: v.optional(v.string()),
     foot: v.optional(v.union(v.literal("L"), v.literal("R"), v.literal("B"))),
     positions: v.optional(v.array(v.string())),
     imageUrl: v.optional(v.string()),
@@ -168,6 +170,40 @@ export const remove = mutation({
   args: { id: v.id("players") },
   handler: async (ctx, args) => {
     await ctx.db.delete(args.id);
+  },
+});
+
+/**
+ * Soft upsert from FBRef squad scrape — create if missing, refresh name/positions.
+ * Foot defaults to B (unknown) until a richer identity scrape fills it in.
+ */
+export const ensureFromFbref = mutation({
+  args: {
+    fbrefId: v.string(),
+    name: v.string(),
+    positions: v.array(v.string()),
+  },
+  handler: async (ctx, args) => {
+    const allPlayers = await ctx.db.query("players").collect();
+    const existing = allPlayers.find((player) =>
+      player.external.some(
+        (ext) => ext.source === "fbref" && ext.externalId === args.fbrefId
+      )
+    );
+    if (existing) {
+      await ctx.db.patch(existing._id, {
+        name: args.name,
+        positions:
+          args.positions.length > 0 ? args.positions : existing.positions,
+      });
+      return existing._id;
+    }
+    return await ctx.db.insert("players", {
+      name: args.name,
+      foot: "B",
+      positions: args.positions.length > 0 ? args.positions : ["MF"],
+      external: [{ source: "fbref", externalId: args.fbrefId }],
+    });
   },
 });
 

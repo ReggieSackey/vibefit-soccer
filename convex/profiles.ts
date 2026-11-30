@@ -260,6 +260,41 @@ export const updateVibe = mutation({
 });
 
 /**
+ * Ensure a season profile exists and is linked to the current club (squad sync).
+ * Creates a zeroed shell if the player is new to the season.
+ */
+export const ensureTeamLink = mutation({
+  args: {
+    playerId: v.id("players"),
+    seasonId: v.id("seasons"),
+    teamId: v.id("teams"),
+  },
+  handler: async (ctx, args) => {
+    const existing = await ctx.db
+      .query("profiles")
+      .withIndex("by_player_season", (q) =>
+        q.eq("playerId", args.playerId).eq("seasonId", args.seasonId)
+      )
+      .first();
+    if (existing) {
+      if (existing.teamId !== args.teamId) {
+        await ctx.db.patch(existing._id, { teamId: args.teamId });
+      }
+      return existing._id;
+    }
+    return await ctx.db.insert("profiles", {
+      playerId: args.playerId,
+      seasonId: args.seasonId,
+      teamId: args.teamId,
+      metrics: {
+        totals: { minutes: 0, appearances: 0, goals: 0, assists: 0 },
+        per90: {},
+      },
+    });
+  },
+});
+
+/**
  * Upsert profile by player and season
  * Critical for data imports - create or update
  */

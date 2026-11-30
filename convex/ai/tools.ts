@@ -22,7 +22,11 @@ export const searchPlayersByVibe = action({
   },
   handler: async (ctx, args): Promise<any> => {
     // Search by vibe query (parsing happens in the query itself)
-    const results: any = await ctx.runQuery(api.vibes.searchByVibeTags, {
+    // The query returns a large nested shape (player + profile + vibe breakdowns)
+    // that trips TS2589 when instantiated through `api`. Route the FunctionReference
+    // through `any` so the return type is not instantiated at this call site.
+    const searchByVibeTags: any = api.vibes.searchByVibeTags;
+    const results: any = await ctx.runQuery(searchByVibeTags, {
       query: args.vibeQuery,
       seasonId: args.seasonId,
       minScore: args.minFit,

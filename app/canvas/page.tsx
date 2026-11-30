@@ -3,7 +3,7 @@
 import { useQuery, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { 
-  Football, 
+  Goal, 
   Sparkles, 
   Save, 
   Share2, 
@@ -226,7 +226,7 @@ export default function CanvasPage() {
         <div className="flex justify-between items-center">
           <div>
             <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent flex items-center gap-2">
-              <Football size={28} className="text-blue-400" />
+              <Goal size={28} className="text-blue-400" />
               VibeFit Canvas
             </h1>
             <p className="text-sm text-gray-400 mt-1">
@@ -356,7 +356,7 @@ export default function CanvasPage() {
               </FormationPitch>
             ) : (
               <div className="text-center">
-                <Football size={64} className="mx-auto mb-4 text-gray-600" />
+                <Goal size={64} className="mx-auto mb-4 text-gray-600" />
                 <p className="text-gray-400">No formation data available</p>
               </div>
             )}
