@@ -157,32 +157,43 @@ export const ensureIdentities = internalMutation({
   }> => {
     const seasonId = await ensureSeason(ctx, args.competition, args.seasonYear);
 
+    // Idempotency: read what this source already created ONCE, then check in
+    // memory. Querying per item would re-scan the table each time and blow the
+    // per-function document-read limit on a large first load.
+    const existingMarkstatsId = (external?: Array<{ source: string; externalId: string }>) =>
+      external?.find((e) => e.source === "markstats")?.externalId;
+    const existingTeams = new Map<string, Id<"teams">>();
+    for (const t of await ctx.db.query("teams").collect()) {
+      const key = existingMarkstatsId(t.external);
+      if (key !== undefined) existingTeams.set(key, t._id);
+    }
+    const existingPlayers = new Map<string, Id<"players">>();
+    for (const p of await ctx.db.query("players").collect()) {
+      const key = existingMarkstatsId(p.external);
+      if (key !== undefined) existingPlayers.set(key, p._id);
+    }
+
     const teamIds: Array<{ key: string; id: Id<"teams"> }> = [];
     for (const t of args.createTeams) {
-      const id = await ctx.db.insert("teams", {
-        name: t.name,
-        league: t.league,
-        country: "",
-        external: [{ source: "markstats", externalId: t.name }],
+      teamIds.push({
+        key: t.name,
+        id:
+          existingTeams.get(t.name) ??
+          (await ctx.db.insert("teams", {
+            name: t.name,
+            league: t.league,
+            country: "",
+            external: [{ source: "markstats", externalId: t.name }],
+          })),
       });
-      teamIds.push({ key: t.name, id });
     }
 
     const playerIds: Array<{ key: string; id: Id<"players"> }> = [];
     for (const p of args.createPlayers) {
-      // Idempotent: if a previous partial run already created this player, reuse it.
-      const existing = await ctx.db
-        .query("players")
-        .filter((q) =>
-          q.and(
-            q.eq(q.field("external"), [{ source: "markstats", externalId: p.externalId }]),
-          )
-        )
-        .first();
       playerIds.push({
         key: p.externalId,
         id:
-          existing?._id ??
+          existingPlayers.get(p.externalId) ??
           (await ctx.db.insert("players", {
             name: p.name,
             foot: "B",
